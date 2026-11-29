@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/user_model.dart';
 import '../../providers/auth_provider.dart';
@@ -22,13 +23,13 @@ class TempatScreen extends ConsumerWidget {
       return Scaffold(
         backgroundColor: AppColors.canvas,
         appBar: const SpothAppBar(showRiwayat: true, showNotification: true),
-        body: const Center(
+        body: Center(
           child: SingleChildScrollView(
-            padding: EdgeInsets.all(20),
+            padding: const EdgeInsets.all(20),
             child: EmptyState(
               icon: Icons.lock_outline,
-              title: 'Role akun tidak dikenali',
-              message: 'Tolong keluar dan login kembali, atau hubungi administrator.',
+              title: AppStrings.of(context).placeRoleUnknown,
+              message: AppStrings.of(context).placeRoleUnknownMessage,
             ),
           ),
         ),

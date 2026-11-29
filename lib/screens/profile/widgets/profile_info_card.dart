@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_layout.dart';
 import '../../../core/utils/format.dart';
@@ -16,24 +17,26 @@ class ProfileInfoCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppStrings.of(context);
+
     return _ProfileCard(
-      title: 'Informasi Pribadi',
-      subtitle: 'Data yang dipakai untuk kebutuhan penyewaan.',
+      title: t.profilePersonalInfo,
+      subtitle: t.profilePersonalInfoSubtitle,
       child: Column(
         children: [
-          _InfoRow(icon: Icons.mail_outline, label: 'Email', value: user.email),
+          _InfoRow(icon: Icons.mail_outline, label: t.profileEmail, value: user.email),
           const Divider(height: 22),
           _InfoRow(
             icon: Icons.phone_outlined,
-            label: 'No. HP',
+            label: t.profilePhone,
             value: (user.noHp ?? '').trim().isEmpty
-                ? 'Belum diisi'
+                ? t.profileNotFilled
                 : user.noHp!,
           ),
           const Divider(height: 22),
           _InfoRow(
             icon: Icons.calendar_today_outlined,
-            label: 'Bergabung',
+            label: t.profileJoined,
             value: formatDateString(user.createdAt.toIso8601String()),
           ),
         ],

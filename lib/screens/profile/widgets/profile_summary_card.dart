@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_layout.dart';
 import '../../../models/user_model.dart';
@@ -33,6 +34,8 @@ class ProfileSummaryCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppStrings.of(context);
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.xl),
@@ -54,7 +57,7 @@ class ProfileSummaryCard extends StatelessWidget {
                     right: -2,
                     bottom: -2,
                     child: Tooltip(
-                      message: 'Ganti foto',
+                      message: t.profileChangePhotoTooltip,
                       child: Material(
                         color: AppColors.primaryDeep,
                         shape: const CircleBorder(),
@@ -107,14 +110,16 @@ class ProfileSummaryCard extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: isUploading ? null : onGantiFoto,
                     icon: const Icon(Icons.photo_library_outlined, size: 18),
-                    label: Text(isUploading ? 'Mengunggah...' : 'Ganti Foto'),
+                    label: Text(
+                      isUploading ? t.profileUploading : t.profileChangePhotoButton,
+                    ),
                   ),
                 ),
                 if (_punyaFoto) ...[
                   const SizedBox(width: AppSpacing.sm),
                   IconButton.outlined(
                     onPressed: isUploading ? null : onHapusFoto,
-                    tooltip: 'Hapus foto',
+                    tooltip: t.profileDeletePhotoTooltip,
                     icon: const Icon(
                       Icons.delete_outline,
                       size: 19,
@@ -125,10 +130,10 @@ class ProfileSummaryCard extends StatelessWidget {
               ],
             ),
             const SizedBox(height: AppSpacing.sm),
-            const Text(
-              'Foto baru diterapkan setelah kamu menekan Simpan Perubahan.',
+            Text(
+              t.profilePhotoNote,
               textAlign: TextAlign.center,
-              style: TextStyle(
+              style: const TextStyle(
                 fontSize: 11,
                 height: 1.4,
                 color: AppColors.secondaryText,
@@ -138,7 +143,7 @@ class ProfileSummaryCard extends StatelessWidget {
             ElevatedButton.icon(
               onPressed: onEdit,
               icon: const Icon(Icons.edit_outlined, size: 18),
-              label: const Text('Edit Profil'),
+              label: Text(t.profileEdit),
             ),
           ],
         ],
@@ -223,6 +228,7 @@ class _RoleBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isHost = role == UserModel.roleHost;
+    final t = AppStrings.of(context);
 
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
@@ -231,7 +237,7 @@ class _RoleBadge extends StatelessWidget {
         borderRadius: BorderRadius.circular(AppRadius.pill),
       ),
       child: Text(
-        isHost ? 'Pemilik Tempat' : 'Penyewa',
+        isHost ? t.profileRoleHost : t.profileRoleTenant,
         style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w700,

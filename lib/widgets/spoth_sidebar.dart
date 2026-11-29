@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/localization/app_strings.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_fonts.dart';
 import '../core/theme/app_layout.dart';
@@ -37,6 +38,8 @@ class SpothSidebar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppStrings.of(context);
+
     return AnimatedContainer(
       duration: const Duration(milliseconds: 180),
       curve: Curves.easeOut,
@@ -57,11 +60,11 @@ class SpothSidebar extends StatelessWidget {
           _Brand(expanded: expanded, onToggle: onToggle),
           const SizedBox(height: 22),
           if (expanded)
-            const Padding(
-              padding: EdgeInsets.only(left: 12, bottom: 8),
+            Padding(
+              padding: const EdgeInsets.only(left: 12, bottom: 8),
               child: Text(
-                'Jelajahi',
-                style: TextStyle(
+                t.sidebarExplore,
+                style: const TextStyle(
                   fontSize: 11,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.2,
@@ -97,9 +100,10 @@ class _Brand extends StatelessWidget {
   final bool expanded;
   final VoidCallback onToggle;
 
-  Widget _tombolLipat() {
+  Widget _tombolLipat(BuildContext context) {
+    final t = AppStrings.of(context);
     return Tooltip(
-      message: expanded ? 'Kecilkan menu' : 'Buka nama menu',
+      message: expanded ? t.sidebarCollapse : t.sidebarExpand,
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(AppRadius.sm),
@@ -131,7 +135,7 @@ class _Brand extends StatelessWidget {
           const SizedBox(height: 10),
           Container(height: 1, color: AppColors.softBorder),
           const SizedBox(height: 10),
-          _tombolLipat(),
+          _tombolLipat(context),
         ],
       );
     }
@@ -160,7 +164,7 @@ class _Brand extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          _tombolLipat(),
+          _tombolLipat(context),
         ],
       ),
     );

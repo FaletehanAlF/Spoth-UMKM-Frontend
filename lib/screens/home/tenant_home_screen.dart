@@ -1,7 +1,8 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_layout.dart';
 import '../../core/utils/format.dart';
@@ -47,6 +48,8 @@ class TenantHomeScreen extends ConsumerWidget {
       ref.read(tenantSearchProvider.notifier).setKeyword('');
     }
 
+    final t = AppStrings.of(context);
+
     return Scaffold(
       backgroundColor: AppColors.canvas,
       appBar: const SpothAppBar(showRiwayat: true, showNotification: true),
@@ -83,21 +86,16 @@ class TenantHomeScreen extends ConsumerWidget {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 20),
                       child: kataKunci.trim().isEmpty
-                          ? const EmptyState(
+                          ? EmptyState(
                               icon: Icons.storefront_outlined,
-                              title: 'Belum ada tempat tersedia',
-                              message:
-                                  'Saat ini belum ada ruang usaha yang dibuka '
-                                  'untuk disewa. Coba periksa lagi nanti.',
+                              title: t.homeEmptyTitle,
+                              message: t.homeEmptyMessage,
                             )
                           : EmptyState(
                               icon: Icons.search_off,
-                              title: 'Tempat tidak ditemukan',
-                              message:
-                                  'Tidak ada tempat yang cocok dengan '
-                                  '"${kataKunci.trim()}". Hapus kata kunci '
-                                  'untuk melihat semua tempat.',
-                              actionLabel: 'Hapus pencarian',
+                              title: t.homeNoMatchTitle,
+                              message: t.homeNoMatchMessage(kataKunci.trim()),
+                              actionLabel: t.homeClearSearch,
                               onAction: kosongkan,
                             ),
                     )
@@ -145,14 +143,14 @@ class _DaftarTempat extends StatelessWidget {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SpothSectionHeader(title: 'Tempat terbaru'),
+              SpothSectionHeader(title: AppStrings.of(context).homeLatestPlaces),
               const SizedBox(height: 12),
               _TempatTerbaru(place: terbaru),
               const SizedBox(height: 10),
               _AksiTerbaru(onLihatSemua: onLihatSemua),
               if (lainnya.isNotEmpty) ...[
                 const SizedBox(height: 28),
-                const SpothSectionHeader(title: 'Tempat untukmu'),
+                SpothSectionHeader(title: AppStrings.of(context).homePlacesForYou),
                 const SizedBox(height: 12),
                 PlaceGrid(places: lainnya),
               ],
@@ -163,14 +161,14 @@ class _DaftarTempat extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const SpothSectionHeader(title: 'Tempat terbaru'),
+            SpothSectionHeader(title: AppStrings.of(context).homeLatestPlaces),
             const SizedBox(height: 12),
             _Sorotan(terbaru: terbaru, sorotan: sorotan),
             const SizedBox(height: 10),
             _AksiTerbaru(onLihatSemua: onLihatSemua),
             if (sisa.isNotEmpty) ...[
               const SizedBox(height: 28),
-              const SpothSectionHeader(title: 'Tempat untukmu'),
+              SpothSectionHeader(title: AppStrings.of(context).homePlacesForYou),
               const SizedBox(height: 12),
               PlaceGrid(places: sisa),
             ],
@@ -430,7 +428,7 @@ class _AksiTerbaru extends StatelessWidget {
   Widget build(BuildContext context) {
     return Align(
       alignment: Alignment.centerRight,
-      child: _TautanAksi(label: 'Lihat semua', onTap: onLihatSemua),
+      child: _TautanAksi(label: AppStrings.of(context).homeSeeAll, onTap: onLihatSemua),
     );
   }
 }
@@ -485,7 +483,7 @@ class _PencarianState extends State<_Pencarian> {
         decoration: InputDecoration(
           filled: true,
           fillColor: AppColors.surfaceMuted,
-          hintText: 'Cari tempat atau kecamatan',
+          hintText: AppStrings.of(context).homeSearchHint,
           prefixIcon: const Icon(
             Icons.search,
             size: 20,
@@ -510,7 +508,7 @@ class _PencarianState extends State<_Pencarian> {
           suffixIcon: Padding(
             padding: const EdgeInsets.only(right: 6),
             child: IconButton(
-              tooltip: 'Cari',
+              tooltip: AppStrings.of(context).homeSearchTooltip,
               onPressed: () => _kirim(_controller.text),
               icon: Container(
                 width: 40,
@@ -540,11 +538,13 @@ class _PesanGagal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppStrings.of(context);
+
     return EmptyState(
       icon: Icons.wifi_off,
-      title: 'Gagal memuat tempat',
-      message: 'Koneksi ke server terputus. Periksa internetmu lalu coba lagi.',
-      actionLabel: 'Coba lagi',
+      title: t.homeLoadFailedTitle,
+      message: t.homeLoadFailedMessage,
+      actionLabel: t.commonRetry,
       onAction: onMuatUlang,
     );
   }

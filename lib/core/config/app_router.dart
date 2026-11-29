@@ -15,6 +15,7 @@ import '../../screens/notification/notification_screen.dart';
 import '../../screens/onboarding/onboarding_screen.dart';
 import '../../screens/place/place_detail_screen.dart';
 import '../../screens/place/place_form_screen.dart';
+import '../../screens/profile/language_screen.dart';
 
 final appRouter = GoRouter(
   initialLocation: '/',
@@ -57,6 +58,10 @@ final appRouter = GoRouter(
     GoRoute(
       path: '/riwayat',
       builder: (context, state) => const RiwayatScreen(),
+    ),
+    GoRoute(
+      path: '/profile/language',
+      builder: (context, state) => const LanguageScreen(),
     ),
   ],
 );

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show KeyDownEvent, KeyEvent, LogicalKeyboardKey;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/services/chat_service.dart';
 import '../../core/services/notification_socket_service.dart';
 import '../../core/theme/app_colors.dart';
@@ -117,7 +118,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'Gagal memuat chat';
+        _error = AppStrings.of(context).chatLoadFailed;
         _loading = false;
       });
     }
@@ -158,8 +159,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       onKeyEvent: _handleEscape,
       child: Scaffold(
         backgroundColor: AppColors.canvas,
-        appBar: const SpothAppBar(
-          title: Text('Chat'),
+        appBar: SpothAppBar(
+          title: Text(AppStrings.of(context).chatTitle),
           showRiwayat: true,
           showNotification: true,
         ),
@@ -208,19 +209,19 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
         child: EmptyState(
           icon: Icons.chat_bubble_outline,
           title: _error!,
-          message: 'Periksa koneksi lalu coba lagi.',
-          actionLabel: 'Coba lagi',
+          message: AppStrings.of(context).chatCheckConnection,
+          actionLabel: AppStrings.of(context).commonRetry,
           onAction: _load,
         ),
       );
     }
 
     if (_items.isEmpty) {
-      return const Center(
+      return Center(
         child: EmptyState(
           icon: Icons.chat_bubble_outline,
-          title: 'Belum ada chat',
-          message: 'Mulai pemesanan untuk chat dengan penyewa/pemilik.',
+          title: AppStrings.of(context).chatEmptyTitle,
+          message: AppStrings.of(context).chatEmptyMessage,
         ),
       );
     }
@@ -284,10 +285,10 @@ class _BelumPilihChat extends StatelessWidget {
     return Container(
       color: AppColors.surfaceMuted,
       alignment: Alignment.center,
-      child: const EmptyState(
+      child: EmptyState(
         icon: Icons.chat_bubble_outline,
-        title: 'Belum ada percakapan dibuka',
-        message: 'Pilih chat di daftar untuk membaca pesan.',
+        title: AppStrings.of(context).chatNoConversationOpen,
+        message: AppStrings.of(context).chatNoConversationOpenMessage,
       ),
     );
   }
@@ -306,7 +307,7 @@ class _ConversationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final name = conversation.namaLain.isEmpty ? 'Pengguna' : conversation.namaLain;
+    final name = conversation.namaLain.isEmpty ? AppStrings.of(context).chatUser : conversation.namaLain;
 
     return Material(
       color: selected ? AppColors.lightOrange : AppColors.white,
@@ -354,7 +355,7 @@ class _ConversationCard extends StatelessWidget {
                         ],
                         Flexible(
                           child: Text(
-                            conversation.lastMessage ?? 'Mulai percakapan',
+                            conversation.lastMessage ?? AppStrings.of(context).chatStartConversation,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

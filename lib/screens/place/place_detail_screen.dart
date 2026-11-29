@@ -1,8 +1,9 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../chat/chat_thread_screen.dart';
+import '../../core/localization/app_strings.dart';
 import '../../core/services/place_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_fonts.dart';
@@ -104,7 +105,7 @@ class _PlaceDetailScreenState extends ConsumerState<PlaceDetailScreen> {
       });
     } catch (_) {
       if (!mounted) return;
-      setState(() => _error = 'Gagal memuat detail tempat');
+      setState(() => _error = AppStrings.of(context).placeLoadFailed);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -128,7 +129,7 @@ class _PlaceDetailScreenState extends ConsumerState<PlaceDetailScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal memperbarui detail tempat.')),
+        SnackBar(content: Text(AppStrings.of(context).placeUpdateFailed)),
       );
     }
   }
@@ -147,7 +148,7 @@ class _PlaceDetailScreenState extends ConsumerState<PlaceDetailScreen> {
 
     final page = Scaffold(
       backgroundColor: AppColors.canvas,
-      appBar: const SpothAppBar(title: Text('Detail Tempat')),
+      appBar: SpothAppBar(title: Text(AppStrings.of(context).placeDetailTitle)),
       body: _loading
           ? const SingleChildScrollView(child: DetailSkeleton())
           : _error != null
@@ -157,20 +158,20 @@ class _PlaceDetailScreenState extends ConsumerState<PlaceDetailScreen> {
                 child: EmptyState(
                   icon: Icons.wifi_off,
                   title: _error!,
-                  message: 'Periksa koneksi internet Anda lalu coba lagi.',
-                  actionLabel: 'Coba Lagi',
+                  message: AppStrings.of(context).catalogLoadFailedMessage,
+                  actionLabel: AppStrings.of(context).commonRetry,
                   onAction: _load,
                 ),
               ),
             )
           : place == null
-          ? const Center(
+          ? Center(
               child: SingleChildScrollView(
-                padding: EdgeInsets.all(20),
+                padding: const EdgeInsets.all(20),
                 child: EmptyState(
                   icon: Icons.storefront,
-                  title: 'Tempat tidak ditemukan',
-                  message: 'Data tempat tidak tersedia di server.',
+                  title: AppStrings.of(context).homeNoMatchTitle,
+                  message: AppStrings.of(context).placeNotFoundMessage,
                 ),
               ),
             )
@@ -226,14 +227,14 @@ class _DetailScrollView extends StatelessWidget {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final ruang = constraints.maxWidth;
-            return duaKolom ? _detailLebar(ruang) : _detailSempit(ruang);
+            return duaKolom ? _detailLebar(ruang, context) : _detailSempit(ruang, context);
           },
         ),
       ),
     );
   }
 
-  Widget _detailLebar(double ruang) {
+  Widget _detailLebar(double ruang, BuildContext context) {
     const paddingSamping = 32.0;
     const jarakKolom = 24.0;
     final lebarIsi = ruang - paddingSamping;
@@ -269,13 +270,13 @@ class _DetailScrollView extends StatelessWidget {
             ),
           ),
           const SizedBox(width: jarakKolom),
-          SizedBox(width: lebarKanan, child: _rincian()),
+          SizedBox(width: lebarKanan, child: _rincian(context)),
         ],
       ),
     );
   }
 
-  Widget _detailSempit(double ruang) {
+  Widget _detailSempit(double ruang, BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -307,7 +308,7 @@ class _DetailScrollView extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                 ],
-                _rincian(),
+                _rincian(context),
               ],
             ),
           ),
@@ -316,7 +317,7 @@ class _DetailScrollView extends StatelessWidget {
     );
   }
 
-  Widget _rincian() {
+  Widget _rincian(BuildContext context) {
     final deskripsi = place.deskripsi.trim();
 
     return Column(
@@ -332,7 +333,7 @@ class _DetailScrollView extends StatelessWidget {
         const SizedBox(height: 20),
         if (deskripsi.isNotEmpty) ...[
           _DetailSectionCard(
-            title: 'Deskripsi',
+            title: AppStrings.of(context).placeDescription,
             child: Text(
               deskripsi,
               style: const TextStyle(
@@ -352,7 +353,7 @@ class _DetailScrollView extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         _DetailSectionCard(
-          title: 'Jadwal Sudah Dipesan',
+          title: AppStrings.of(context).placeBookedSchedules,
           child: _JadwalDipesan(place: place),
         ),
         const SizedBox(height: 16),
@@ -426,7 +427,7 @@ class _HeroPhoto extends StatelessWidget {
                 right: 12,
                 child: _GalleryButton(
                   icon: Icons.open_in_full,
-                  tooltip: 'Perbesar foto',
+                  tooltip: AppStrings.of(context).placeEnlargePhoto,
                   onPressed: () => _bukaFoto(context, fotos, index),
                 ),
               ),
@@ -640,7 +641,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
               right: 12,
               child: _ViewerButton(
                 icon: Icons.close,
-                tooltip: 'Tutup',
+                tooltip: AppStrings.of(context).commonClose,
                 onPressed: () => Navigator.of(context).pop(),
               ),
             ),
@@ -652,7 +653,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                 child: Center(
                   child: _ViewerButton(
                     icon: Icons.chevron_left,
-                    tooltip: 'Foto sebelumnya',
+                    tooltip: AppStrings.of(context).placePhotoPrevious,
                     onPressed: () => _geser(-1),
                   ),
                 ),
@@ -664,7 +665,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                 child: Center(
                   child: _ViewerButton(
                     icon: Icons.chevron_right,
-                    tooltip: 'Foto berikutnya',
+                    tooltip: AppStrings.of(context).placePhotoNext,
                     onPressed: () => _geser(1),
                   ),
                 ),
@@ -940,7 +941,7 @@ class _JadwalDipesan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (place.jadwalTerpakai.isEmpty) {
-      return const Row(
+      return Row(
         children: [
           Icon(
             Icons.event_available_outlined,
@@ -950,7 +951,7 @@ class _JadwalDipesan extends StatelessWidget {
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Belum ada jadwal yang terisi. Semua tanggal masih tersedia.',
+              AppStrings.of(context).placeNoSchedule,
               style: TextStyle(
                 fontSize: 13,
                 height: 1.45,
@@ -1018,9 +1019,9 @@ class _BarisPemilik extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 10),
-        const Text(
-          'Pemilik tempat',
-          style: TextStyle(fontSize: 12.5, color: AppColors.secondaryText),
+        Text(
+          AppStrings.of(context).placeOwner,
+          style: const TextStyle(fontSize: 12.5, color: AppColors.secondaryText),
         ),
         const Spacer(),
         _TombolChatPemilik(place: place),
@@ -1055,7 +1056,7 @@ class _TombolChatPemilik extends ConsumerWidget {
         MaterialPageRoute<void>(
           builder: (_) => ChatThreadScreen(
             bookingId: booking.id,
-            title: namaHost.isNotEmpty ? namaHost : 'Pemilik tempat',
+            title: namaHost.isNotEmpty ? namaHost : AppStrings.of(context).placeOwner,
             avatarUrl: place.fotoHost,
           ),
         ),
@@ -1165,16 +1166,16 @@ class _AksiSewa extends StatelessWidget {
     }
 
     if (!isTenant) {
-      return const _CatatanAksi(
+      return _CatatanAksi(
         icon: Icons.info_outline,
-        teks: 'Masuk sebagai penyewa untuk menyewa tempat ini.',
+        teks: AppStrings.of(context).placeRentalLoginRequired,
       );
     }
 
     if (sudahMenyewa) {
-      return const _CatatanAksi(
+      return _CatatanAksi(
         icon: Icons.check_circle_outline,
-        teks: 'Anda sudah menyewa tempat ini. Lihat detailnya di Riwayat.',
+        teks: AppStrings.of(context).placeAlreadyBooked,
       );
     }
 
@@ -1185,7 +1186,7 @@ class _AksiSewa extends StatelessWidget {
         key: const ValueKey('tombol-sewa'),
         onPressed: () => context.push('/booking-form?id=${place.id}'),
         icon: const Icon(Icons.event_available, size: 18),
-        label: const Text('Sewa Tempat Ini'),
+        label: Text(AppStrings.of(context).placeRentThisPlace),
       ),
     );
   }

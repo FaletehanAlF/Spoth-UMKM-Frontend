@@ -1,4 +1,4 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show HardwareKeyboard, KeyDownEvent, LogicalKeyboardKey;
@@ -6,6 +6,7 @@ import 'package:flutter_chat_core/flutter_chat_core.dart';
 import 'package:flutter_chat_ui/flutter_chat_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/services/api_service.dart';
 import '../../core/services/chat_service.dart';
 import '../../core/services/notification_socket_service.dart';
@@ -82,7 +83,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
   Widget _composer(BuildContext context) {
     return Composer(
       textEditingController: _composerController,
-      hintText: 'Tulis pesan...',
+      hintText: AppStrings.of(context).chatHint,
       sendOnEnter: true,
       textInputAction: TextInputAction.newline,
       keyboardType: TextInputType.multiline,
@@ -255,7 +256,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
       if (!mounted) return;
       final message = error is ApiException && error.message == 'anda di blokir'
           ? 'anda di blokir'
-          : 'Pesan gagal dikirim. Coba lagi.';
+           : AppStrings.of(context).chatSendFailed;
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
     } finally {
       _sending = false;
@@ -266,16 +267,16 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Bersihkan chat?'),
-        content: const Text('Semua pesan di percakapan ini akan dibersihkan.'),
+        title: Text(AppStrings.of(context).chatClearTitle),
+        content: Text(AppStrings.of(context).chatClearContent),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Batal'),
+            child: Text(AppStrings.of(context).commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Iya, bersihkan'),
+            child: Text(AppStrings.of(context).chatClearConfirm),
           ),
         ],
       ),
@@ -301,7 +302,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Chat gagal dibersihkan. Coba lagi.')),
+        SnackBar(content: Text(AppStrings.of(context).chatClearFailed)),
       );
     }
   }
@@ -310,20 +311,20 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(_blocked ? 'Buka blokir?' : 'Blokir kontak?'),
+        title: Text(_blocked ? AppStrings.of(context).chatUnblockTitle : AppStrings.of(context).chatBlockTitle),
         content: Text(
           _blocked
-              ? 'Kontak ini akan bisa mengirim chat kembali.'
-              : 'Kontak ini tidak akan bisa mengirim chat.',
+              ? AppStrings.of(context).chatUnblockContent
+              : AppStrings.of(context).chatBlockContent,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Batal'),
+            child: Text(AppStrings.of(context).commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Iya'),
+            child: Text(AppStrings.of(context).commonYes),
           ),
         ],
       ),
@@ -347,7 +348,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Status blokir gagal diubah. Coba lagi.')),
+        SnackBar(content: Text(AppStrings.of(context).chatBlockToggleFailed)),
       );
     }
   }
@@ -360,19 +361,19 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     final action = await showDialog<_ChatMessageAction>(
       context: context,
       builder: (dialogContext) => SimpleDialog(
-        title: const Text('Pilih aksi pesan'),
+        title: Text(AppStrings.of(context).chatPickAction),
         children: [
           SimpleDialogOption(
             onPressed: () =>
                 Navigator.of(dialogContext).pop(_ChatMessageAction.edit),
-            child: const Text('Edit pesan'),
+            child: Text(AppStrings.of(context).chatEditMessage),
           ),
           SimpleDialogOption(
             onPressed: () =>
                 Navigator.of(dialogContext).pop(_ChatMessageAction.delete),
-            child: const Text(
-              'Hapus pesan',
-              style: TextStyle(color: AppColors.danger),
+            child: Text(
+              AppStrings.of(context).chatDeleteMessage,
+              style: const TextStyle(color: AppColors.danger),
             ),
           ),
         ],
@@ -393,7 +394,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     final newText = await showDialog<String>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Edit pesan'),
+        title: Text(AppStrings.of(context).chatEditMessage),
         content: TextField(
           controller: textController,
           autofocus: true,
@@ -404,14 +405,14 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(),
-            child: const Text('Batal'),
+            child: Text(AppStrings.of(context).commonCancel),
           ),
           FilledButton(
             onPressed: () {
               final text = textController.text.trim();
               if (text.isNotEmpty) Navigator.of(dialogContext).pop(text);
             },
-            child: const Text('Simpan'),
+            child: Text(AppStrings.of(context).chatSave),
           ),
         ],
       ),
@@ -441,7 +442,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pesan gagal diedit. Coba lagi.')),
+        SnackBar(content: Text(AppStrings.of(context).chatEditFailed)),
       );
     }
   }
@@ -450,18 +451,18 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Hapus pesan?'),
-        content: const Text(
-          'Pesan ini akan dihapus dan tidak terlihat oleh kontak.',
+        title: Text(AppStrings.of(context).chatDeleteTitle),
+        content: Text(
+          AppStrings.of(context).chatDeleteContent,
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Batal'),
+            child: Text(AppStrings.of(context).commonCancel),
           ),
           FilledButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text('Hapus'),
+            child: Text(AppStrings.of(context).chatDelete),
           ),
         ],
       ),
@@ -486,7 +487,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Pesan gagal dihapus. Coba lagi.')),
+        SnackBar(content: Text(AppStrings.of(context).chatDeleteFailed)),
       );
     }
   }
@@ -514,7 +515,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
           ),
         ),
         PopupMenuButton<_ChatMenuAction>(
-          tooltip: 'Menu percakapan',
+          tooltip: AppStrings.of(context).chatMenu,
           padding: EdgeInsets.zero,
           onSelected: (action) {
             if (action == _ChatMenuAction.clear) {
@@ -524,13 +525,13 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
             }
           },
           itemBuilder: (context) => [
-            const PopupMenuItem(
+            PopupMenuItem(
               value: _ChatMenuAction.clear,
-              child: Text('Bersihkan chat'),
+              child: Text(AppStrings.of(context).chatClear),
             ),
             PopupMenuItem(
               value: _ChatMenuAction.block,
-              child: Text(_blocked ? 'Buka blokir' : 'Blokir'),
+              child: Text(_blocked ? AppStrings.of(context).chatUnblock : AppStrings.of(context).chatBlock),
             ),
           ],
           child: const SizedBox(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/localization/app_strings.dart';
 import '../providers/auth_provider.dart';
 import '../providers/nav_provider.dart';
 import 'nav_items.dart';
@@ -40,7 +41,7 @@ class SpothSidebarScaffold extends ConsumerWidget {
       children: [
         SpothSidebar(
           index: index,
-          items: navItemsForRole(user),
+          items: navItemsForRole(user, AppStrings.of(context)),
           expanded: ref.watch(sidebarExpandedProvider),
           onToggle: () => ref.read(sidebarExpandedProvider.notifier).toggle(),
           onChanged: (i) {

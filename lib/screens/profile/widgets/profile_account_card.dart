@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_layout.dart';
 
@@ -13,6 +14,8 @@ class ProfileAccountCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppStrings.of(context);
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.xl),
@@ -24,9 +27,9 @@ class ProfileAccountCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Akun',
-            style: TextStyle(
+          Text(
+            t.profileAccountTitle,
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w700,
               letterSpacing: -0.2,
@@ -41,7 +44,7 @@ class ProfileAccountCard extends StatelessWidget {
               foregroundColor: AppColors.white,
             ),
             icon: const Icon(Icons.logout, size: 18),
-            label: const Text('Keluar'),
+            label: Text(t.profileLogout),
           ),
         ],
       ),

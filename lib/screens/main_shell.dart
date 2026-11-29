@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../core/localization/app_strings.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_layout.dart';
 import '../providers/auth_provider.dart';
@@ -31,7 +32,7 @@ class MainShell extends ConsumerWidget {
       index = 0;
     }
 
-    final items = navItemsForRole(user);
+    final items = navItemsForRole(user, AppStrings.of(context));
     final badgeCount = ref.watch(bookingBadgeProvider);
     final badgeIndex = tabs.indexOf(MainTab.booking);
     final chatBadgeCount = ref.watch(chatBadgeProvider);

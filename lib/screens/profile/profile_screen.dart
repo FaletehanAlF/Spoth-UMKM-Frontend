@@ -3,16 +3,19 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/services/permission_service.dart';
 import '../../core/services/upload_service.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_layout.dart';
 import '../../models/user_model.dart';
 import '../../providers/auth_provider.dart';
+import '../../providers/language_provider.dart';
 import '../../widgets/spoth_app_bar.dart';
 import 'widgets/profile_account_card.dart';
 import 'widgets/profile_edit_form.dart';
 import 'widgets/profile_info_card.dart';
+import 'widgets/profile_settings_card.dart';
 import 'widgets/profile_summary_card.dart';
 
 /// Halaman profil dengan dua mode:
@@ -102,6 +105,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     if (!mounted) return;
 
+    final t = AppStrings.of(context);
+
     if (berhasil) {
       setState(() {
         _isEditing = false;
@@ -109,17 +114,19 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
       });
 
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Profil berhasil disimpan.')),
+        SnackBar(content: Text(t.profileSaved)),
       );
     } else {
       setState(() => _isSaving = false);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal menyimpan profil. Coba lagi.')),
+        SnackBar(content: Text(t.profileSaveFailed)),
       );
     }
   }
 
   Future<void> _pilihSumberFoto() async {
+    final t = AppStrings.of(context);
+
     final sumber = await showModalBottomSheet<ImageSource>(
       context: context,
       backgroundColor: AppColors.white,
@@ -144,9 +151,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                 ),
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Ganti foto profil',
-                style: TextStyle(
+              Text(
+                t.profileChangePhoto,
+                style: const TextStyle(
                   fontSize: 17,
                   fontWeight: FontWeight.w700,
                   color: AppColors.charcoal,
@@ -159,8 +166,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   Icons.photo_camera_outlined,
                   color: AppColors.primaryDeep,
                 ),
-                title: const Text('Kamera'),
-                subtitle: const Text('Ambil foto baru'),
+                title: Text(t.profileCamera),
+                subtitle: Text(t.profileCameraSubtitle),
                 onTap: () => Navigator.of(sheet).pop(ImageSource.camera),
               ),
               ListTile(
@@ -169,8 +176,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   Icons.photo_library_outlined,
                   color: AppColors.primaryDeep,
                 ),
-                title: const Text('Galeri'),
-                subtitle: const Text('Pilih dari penyimpanan'),
+                title: Text(t.profileGallery),
+                subtitle: Text(t.profileGallerySubtitle),
                 onTap: () => Navigator.of(sheet).pop(ImageSource.gallery),
               ),
             ],
@@ -193,12 +200,13 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
     if (!diizinkan) {
       if (!mounted) return;
+      final t = AppStrings.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
             sumber == ImageSource.camera
-                ? 'Izin kamera tidak diizinkan.'
-                : 'Izin galeri tidak diizinkan.',
+                ? t.profileCameraPermission
+                : t.profileGalleryPermission,
           ),
         ),
       );
@@ -229,14 +237,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
 
       setState(() => _fotoUrl = hasil.secureUrl);
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Foto siap. Tekan Simpan Perubahan untuk menerapkan.'),
-        ),
+        SnackBar(content: Text(AppStrings.of(context).profilePhotoReady)),
       );
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Gagal mengunggah foto. Coba lagi.')),
+        SnackBar(content: Text(AppStrings.of(context).profilePhotoUploadFailed)),
       );
     } finally {
       if (mounted) setState(() => _isUploading = false);
@@ -248,7 +254,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Future<void> _logout() async {
-    final yakin = await _konfirmasi('Keluar dari akun?');
+    final yakin = await _konfirmasi(AppStrings.of(context).profileLogoutConfirm);
     if (!mounted || !yakin) return;
 
     await ref.read(authNotifierProvider.notifier).logout();
@@ -256,6 +262,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   }
 
   Future<bool> _konfirmasi(String pesan) async {
+    final t = AppStrings.of(context);
     final hasil = await showDialog<bool>(
       context: context,
       builder: (dialog) => AlertDialog(
@@ -263,11 +270,11 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialog).pop(false),
-            child: const Text('Batal'),
+            child: Text(t.commonCancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialog).pop(true),
-            child: const Text('Ya'),
+            child: Text(t.commonYes),
           ),
         ],
       ),
@@ -286,15 +293,17 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final user = ref.watch(authNotifierProvider).user;
+    final t = AppStrings.of(context);
+    final language = ref.watch(languageProvider);
 
     return Scaffold(
       backgroundColor: AppColors.canvas,
       appBar: const SpothAppBar(showRiwayat: true, showNotification: true),
       body: user == null
-          ? const Center(
+          ? Center(
               child: Padding(
-                padding: EdgeInsets.all(AppSpacing.mega),
-                child: Text('Silakan login untuk melihat profil Anda.'),
+                padding: const EdgeInsets.all(AppSpacing.mega),
+                child: Text(t.profileLoginRequired),
               ),
             )
           : LayoutBuilder(
@@ -325,6 +334,12 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           ProfileInfoCard(user: user),
+                          const SizedBox(height: 20),
+                          ProfileSettingsCard(
+                            languageName: t.languageName(language.code),
+                            onOpenLanguage: () =>
+                                context.push('/profile/language'),
+                          ),
                           const SizedBox(height: 20),
                           ProfileAccountCard(onLogout: _logout),
                         ],

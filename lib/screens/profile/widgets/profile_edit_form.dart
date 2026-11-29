@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../core/localization/app_strings.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_layout.dart';
 
@@ -30,6 +31,8 @@ class ProfileEditForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final t = AppStrings.of(context);
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.xl),
@@ -43,9 +46,9 @@ class ProfileEditForm extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text(
-              'Edit Profil',
-              style: TextStyle(
+            Text(
+              t.profileEditTitle,
+              style: const TextStyle(
                 fontSize: 16,
                 fontWeight: FontWeight.w700,
                 letterSpacing: -0.2,
@@ -53,9 +56,9 @@ class ProfileEditForm extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 2),
-            const Text(
-              'Perbarui data di bawah, lalu simpan untuk menerapkan perubahan.',
-              style: TextStyle(
+            Text(
+              t.profileEditSubtitle,
+              style: const TextStyle(
                 fontSize: 12,
                 height: 1.4,
                 color: AppColors.secondaryText,
@@ -66,14 +69,14 @@ class ProfileEditForm extends StatelessWidget {
               controller: namaController,
               textCapitalization: TextCapitalization.words,
               enabled: !isSaving,
-              decoration: const InputDecoration(
-                labelText: 'Nama Lengkap',
-                prefixIcon: Icon(Icons.person_outline),
+              decoration: InputDecoration(
+                labelText: t.profileFullName,
+                prefixIcon: const Icon(Icons.person_outline),
               ),
               validator: (value) {
                 final text = value?.trim() ?? '';
-                if (text.isEmpty) return 'Nama wajib diisi';
-                if (text.length < 5) return 'Nama minimal 5 karakter';
+                if (text.isEmpty) return t.profileNameRequired;
+                if (text.length < 5) return t.profileNameMin;
                 return null;
               },
             ),
@@ -81,10 +84,10 @@ class ProfileEditForm extends StatelessWidget {
             TextFormField(
               controller: emailController,
               enabled: false,
-              decoration: const InputDecoration(
-                labelText: 'Email',
-                prefixIcon: Icon(Icons.mail_outline),
-                helperText: 'Email tidak dapat diubah dari halaman ini.',
+              decoration: InputDecoration(
+                labelText: t.profileEmail,
+                prefixIcon: const Icon(Icons.mail_outline),
+                helperText: t.profileEmailLocked,
               ),
             ),
             const SizedBox(height: AppSpacing.md),
@@ -92,10 +95,10 @@ class ProfileEditForm extends StatelessWidget {
               controller: noHpController,
               enabled: !isSaving,
               keyboardType: TextInputType.phone,
-              decoration: const InputDecoration(
-                labelText: 'No. HP',
-                hintText: 'Contoh: 081234567890',
-                prefixIcon: Icon(Icons.phone_outlined),
+              decoration: InputDecoration(
+                labelText: t.profilePhone,
+                hintText: t.profilePhoneHint,
+                prefixIcon: const Icon(Icons.phone_outlined),
               ),
             ),
             const SizedBox(height: AppSpacing.xl),
@@ -110,12 +113,12 @@ class ProfileEditForm extends StatelessWidget {
                         color: AppColors.white,
                       ),
                     )
-                  : const Text('Simpan Perubahan'),
+                  : Text(t.profileSaveChanges),
             ),
             const SizedBox(height: AppSpacing.sm),
             TextButton(
               onPressed: isSaving ? null : onCancel,
-              child: const Text('Batal'),
+              child: Text(t.commonCancel),
             ),
           ],
         ),

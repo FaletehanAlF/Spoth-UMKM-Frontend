@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_layout.dart';
 import '../../core/utils/format.dart';
@@ -46,7 +47,7 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
     final page = Scaffold(
       backgroundColor: AppColors.canvas,
       appBar: SpothAppBar(
-        title: const Text('Notifikasi'),
+        title: Text(AppStrings.of(context).notificationsTitle),
         actions: [
           TextButton(
             onPressed: adaNotifikasi
@@ -57,12 +58,12 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
 
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Semua notifikasi dihapus')),
+                        SnackBar(content: Text(AppStrings.of(context).notificationsAllDeleted)),
                       );
                     }
                   }
                 : null,
-            child: const Text('Hapus semua'),
+            child: Text(AppStrings.of(context).notificationsDeleteAll),
           ),
         ],
       ),
@@ -86,9 +87,9 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
               padding: const EdgeInsets.all(20),
               child: EmptyState(
                 icon: Icons.wifi_off,
-                title: 'Gagal memuat notifikasi',
-                message: 'Periksa koneksi internet Anda lalu coba lagi.',
-                actionLabel: 'Coba Lagi',
+                title: AppStrings.of(context).notificationsLoadFailed,
+                message: AppStrings.of(context).catalogLoadFailedMessage,
+                actionLabel: AppStrings.of(context).commonRetry,
                 onAction: () =>
                     ref.read(notificationsProvider.notifier).refresh(),
               ),
@@ -100,33 +101,32 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
 
           if (items.isEmpty) {
             return _dibatasi(
-              const Center(
+              Center(
                 child: Padding(
-                  padding: EdgeInsets.all(20),
+                  padding: const EdgeInsets.all(20),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
+                      const Icon(
                         Icons.notifications_none,
                         size: 44,
                         color: AppColors.primaryDeep,
                       ),
-                      SizedBox(height: 14),
+                      const SizedBox(height: 14),
                       Text(
-                        'Belum ada notifikasi',
+                        AppStrings.of(context).notificationsEmptyTitle,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.w700,
                           color: AppColors.charcoal,
                         ),
                       ),
-                      SizedBox(height: 6),
+                      const SizedBox(height: 6),
                       Text(
-                        'Notifikasi akan muncul di sini ketika ada aktivitas '
-                        'penyewaan terkait akun Anda.',
+                        AppStrings.of(context).notificationsEmptyMessage,
                         textAlign: TextAlign.center,
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontSize: 13,
                           height: 1.5,
                           color: AppColors.secondaryText,
@@ -157,7 +157,7 @@ class _NotificationScreenState extends ConsumerState<NotificationScreen> {
                               .read(notificationsProvider.notifier)
                               .loadMore(),
                           icon: const Icon(Icons.expand_more),
-                          label: const Text('Muat Lebih Banyak'),
+                          label: Text(AppStrings.of(context).notificationsLoadMore),
                         ),
                       ),
                     );
@@ -245,7 +245,7 @@ class _NotificationCard extends ConsumerWidget {
           ),
           IconButton(
             icon: const Icon(Icons.delete_outline, size: 18),
-            tooltip: 'Hapus notifikasi',
+            tooltip: AppStrings.of(context).notificationsDeleteOne,
             color: AppColors.secondaryText,
             onPressed: () async {
               await ref
@@ -254,7 +254,7 @@ class _NotificationCard extends ConsumerWidget {
 
               if (context.mounted) {
                 ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Notifikasi dihapus')),
+                  SnackBar(content: Text(AppStrings.of(context).notificationsDeleted)),
                 );
               }
             },

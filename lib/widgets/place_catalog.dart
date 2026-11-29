@@ -1,10 +1,11 @@
-﻿import 'dart:async';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/services/place_service.dart';
 import '../core/constants/category_style.dart';
+import '../core/localization/app_strings.dart';
 import '../core/theme/app_colors.dart';
 import '../core/theme/app_fonts.dart';
 import '../core/theme/app_layout.dart';
@@ -135,8 +136,8 @@ class _PlaceCatalogState extends ConsumerState<PlaceCatalog> {
                                   fontSize: 14,
                                   color: AppColors.darkText,
                                 ),
-                                decoration: const InputDecoration(
-                                  hintText: 'Cari tempat, kecamatan, atau lokasi...',
+                                decoration: InputDecoration(
+                                  hintText: AppStrings.of(context).catalogSearchHint,
                                   border: InputBorder.none,
                                   enabledBorder: InputBorder.none,
                                   focusedBorder: InputBorder.none,
@@ -149,7 +150,7 @@ class _PlaceCatalogState extends ConsumerState<PlaceCatalog> {
                             if (_searchController.text.isNotEmpty)
                               IconButton(
                                 icon: const Icon(Icons.clear, size: 18),
-                                tooltip: 'Bersihkan',
+                                tooltip: AppStrings.of(context).catalogClear,
                                 color: AppColors.secondaryText,
                                 onPressed: _clearSearch,
                               )
@@ -211,7 +212,7 @@ class _CategorySheet extends StatelessWidget {
     // dibedakan dari `null` yang berarti sheet ditutup tanpa memilih.
     final aktif = kategoriAktif ?? '';
     final items = <(String, String, IconData)>[
-      ('', 'Semua Kategori', Icons.apps),
+      ('', AppStrings.of(context).catalogAllCategories, Icons.apps),
       for (final item in categories ?? const <CategoryModel>[])
         (item.nama, categoryLabel(item.nama), categoryIcon(item.nama)),
     ];
@@ -247,7 +248,7 @@ class _CategorySheet extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Pilih kategori',
+              AppStrings.of(context).catalogChooseCategory,
               style: AppFonts.heading(
                 fontSize: 20,
                 weight: 700,
@@ -370,7 +371,7 @@ class _CategoryChips extends ConsumerWidget {
         children: [
           chip(
             value: null,
-            label: 'Semua',
+            label: AppStrings.of(context).catalogAll,
             icon: Icons.apps,
             selected: kategoriAktif == null,
           ),
@@ -400,21 +401,19 @@ class _CatalogGrid extends ConsumerWidget {
       loading: () => const PlaceGridSkeleton(count: 6),
       error: (error, _) => EmptyState(
         icon: Icons.wifi_off,
-        title: 'Gagal memuat tempat',
-        message: 'Periksa koneksi internet Anda lalu coba lagi.',
-        actionLabel: 'Coba Lagi',
+        title: AppStrings.of(context).homeLoadFailedTitle,
+        message: AppStrings.of(context).catalogLoadFailedMessage,
+        actionLabel: AppStrings.of(context).commonRetry,
         onAction: () => ref.read(tenantPlacesProvider.notifier).refresh(),
       ),
       data: (items) {
         if (items.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.symmetric(vertical: 48),
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 48),
             child: EmptyState(
               icon: Icons.search_off,
-              title: 'Tempat tidak ditemukan',
-              message:
-                  'Coba kata kunci lain atau hapus filter kategori. '
-                  'Mungkin ada ruang lain yang lebih cocok.',
+              title: AppStrings.of(context).homeNoMatchTitle,
+              message: AppStrings.of(context).catalogNoMatchMessage,
             ),
           );
         }
