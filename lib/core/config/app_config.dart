@@ -14,7 +14,17 @@ class AppConfig {
 
   static const int port = 3004;
 
+  // URL API penuh untuk server online (Railway/Vercel). Dipakai saat build APK:
+  // flutter build apk --dart-define=API_URL=https://domain-backend/api
+  static const String apiUrl = String.fromEnvironment('API_URL');
+
   static String get baseUrl {
+    final onlineUrl = apiUrl.trim();
+    if (onlineUrl.isNotEmpty) {
+      return onlineUrl.endsWith('/')
+          ? onlineUrl.substring(0, onlineUrl.length - 1)
+          : onlineUrl;
+    }
     if (kIsWeb) {
       return 'http://localhost:$port/api';
     }
