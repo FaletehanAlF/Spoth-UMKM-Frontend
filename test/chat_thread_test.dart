@@ -32,11 +32,15 @@ class _Auth extends AuthNotifier {
 class _Chat extends ChatService {
   _Chat() : super(ApiService());
 
+  bool cleared = false;
+
   @override
   Future<List<ChatMessageModel>> messages({
     required String token,
     required String bookingId,
   }) async {
+    if (cleared) return const [];
+
     return [
       ChatMessageModel(
         id: '1',
@@ -50,6 +54,26 @@ class _Chat extends ChatService {
 
   @override
   Future<int> markRead({required String token, required String bookingId}) async => 0;
+
+  @override
+  Future<ChatBlockStatus> blockStatus({
+    required String token,
+    required String bookingId,
+  }) async {
+    return const ChatBlockStatus(
+      blocked: false,
+      blockedByMe: false,
+      blockedByOther: false,
+    );
+  }
+
+  @override
+  Future<void> clearMessages({
+    required String token,
+    required String bookingId,
+  }) async {
+    cleared = true;
+  }
 
   @override
   Future<ChatMessageModel> send({
@@ -67,11 +91,11 @@ class _Chat extends ChatService {
   }
 }
 
-Widget _halaman(Widget child) {
+Widget _halaman(Widget child, {_Chat? chat}) {
   return ProviderScope(
     overrides: [
       authNotifierProvider.overrideWith(_Auth.new),
-      chatServiceProvider.overrideWithValue(_Chat()),
+      chatServiceProvider.overrideWithValue(chat ?? _Chat()),
       notificationSocketServiceProvider.overrideWithValue(
         NotificationSocketService('http://127.0.0.1:3004'),
       ),
@@ -173,6 +197,41 @@ void main() {
     final field = tester.widget<TextField>(find.byType(TextField));
     expect(field.controller!.text, contains('\n'));
     expect(find.text('Halo'), findsNothing);
+  });
+
+  testWidgets('bersihkan chat menghapus pesan di server dan layar', (
+    tester,
+  ) async {
+    final chat = _Chat();
+    var dibersihkan = false;
+
+    await tester.pumpWidget(
+      _halaman(
+        Material(
+          child: ChatThreadScreen(
+            bookingId: '42',
+            title: 'Budi',
+            embedded: true,
+            onCleared: () => dibersihkan = true,
+          ),
+        ),
+        chat: chat,
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Halo, ini pesan uji'), findsOneWidget);
+
+    await tester.tap(find.text(':'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bersihkan chat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Iya, bersihkan'));
+    await tester.pumpAndSettle();
+
+    expect(chat.cleared, isTrue);
+    expect(dibersihkan, isTrue);
+    expect(find.text('Halo, ini pesan uji'), findsNothing);
   });
 
   test('format waktu chat memakai Hari ini atau Kemarin', () {

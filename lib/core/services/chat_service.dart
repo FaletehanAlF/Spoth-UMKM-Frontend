@@ -52,6 +52,13 @@ class ChatService {
     await _apiService.delete('/chat/$bookingId/block', token: token);
   }
 
+  Future<void> clearMessages({
+    required String token,
+    required String bookingId,
+  }) async {
+    await _apiService.delete('/chat/$bookingId/messages', token: token);
+  }
+
   Future<ChatMessageModel> editMessage({
     required String token,
     required String bookingId,

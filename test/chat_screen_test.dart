@@ -52,8 +52,12 @@ class _Riwayat extends RiwayatBadgeNotifier {
 class _Chat extends ChatService {
   _Chat() : super(ApiService());
 
+  bool cleared = false;
+
   @override
   Future<List<ChatConversation>> conversations({required String token}) async {
+    if (cleared) return const [];
+
     return [
       ChatConversation(
         bookingId: '42',
@@ -74,7 +78,39 @@ class _Chat extends ChatService {
   Future<List<ChatMessageModel>> messages({
     required String token,
     required String bookingId,
-  }) async => const [];
+  }) async {
+    if (cleared) return const [];
+
+    return [
+      ChatMessageModel(
+        id: '1',
+        bookingId: bookingId,
+        senderId: '4',
+        body: 'Halo',
+        createdAt: DateTime(2026, 11, 28, 9, 0),
+      ),
+    ];
+  }
+
+  @override
+  Future<ChatBlockStatus> blockStatus({
+    required String token,
+    required String bookingId,
+  }) async {
+    return const ChatBlockStatus(
+      blocked: false,
+      blockedByMe: false,
+      blockedByOther: false,
+    );
+  }
+
+  @override
+  Future<void> clearMessages({
+    required String token,
+    required String bookingId,
+  }) async {
+    cleared = true;
+  }
 }
 
 class _ProbeBadge extends ConsumerWidget {
@@ -151,6 +187,24 @@ void main() {
     expect(find.text('Belum ada percakapan dibuka'), findsNothing);
     // Nama tempat yang dipesan sengaja tidak ditampilkan di chat.
     expect(find.text('Ruang A'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('web bersihkan chat menghapus kartu percakapan', (tester) async {
+    await tampilkanChat(tester, lebar: 1440, tinggi: 900);
+
+    await tester.tap(find.text('Balasan baru'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text(':'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Bersihkan chat'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Iya, bersihkan'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Budi Santoso'), findsNothing);
+    expect(find.text('Belum ada chat'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 

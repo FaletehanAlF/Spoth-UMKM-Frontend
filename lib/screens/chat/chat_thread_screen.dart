@@ -29,6 +29,7 @@ class ChatThreadScreen extends ConsumerStatefulWidget {
     this.subtitle,
     this.avatarUrl,
     this.embedded = false,
+    this.onCleared,
   });
 
   final String bookingId;
@@ -38,6 +39,9 @@ class ChatThreadScreen extends ConsumerStatefulWidget {
   final String? subtitle;
   final String? avatarUrl;
   final bool embedded;
+
+  /// Dipanggil setelah chat benar-benar dibersihkan di server.
+  final VoidCallback? onCleared;
 
   @override
   ConsumerState<ChatThreadScreen> createState() => _ChatThreadScreenState();
@@ -278,7 +282,28 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     );
 
     if (!mounted || confirmed != true) return;
-    await _controller.setMessages(const []);
+
+    final token = ref.read(authNotifierProvider.select((s) => s.token));
+    if (token == null) return;
+
+    try {
+      await ref
+          .read(chatServiceProvider)
+          .clearMessages(token: token, bookingId: widget.bookingId);
+
+      if (!mounted) return;
+      await _controller.setMessages(const []);
+      widget.onCleared?.call();
+
+      if (!widget.embedded && mounted) {
+        Navigator.of(context).pop();
+      }
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Chat gagal dibersihkan. Coba lagi.')),
+      );
+    }
   }
 
   Future<void> _toggleBlocked() async {
@@ -490,7 +515,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
         ),
         PopupMenuButton<_ChatMenuAction>(
           tooltip: 'Menu percakapan',
-          padding: const EdgeInsets.all(AppSpacing.sm),
+          padding: EdgeInsets.zero,
           onSelected: (action) {
             if (action == _ChatMenuAction.clear) {
               _clearChat();
@@ -508,16 +533,22 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
               child: Text(_blocked ? 'Buka blokir' : 'Blokir'),
             ),
           ],
-          child: const Text(
-            ' :',
-            style: TextStyle(
-              color: AppColors.charcoal,
-              fontSize: 15,
-              fontWeight: FontWeight.w700,
+          child: const SizedBox(
+            width: 48,
+            height: 48,
+            child: Center(
+              child: Text(
+                ':',
+                style: TextStyle(
+                  color: AppColors.charcoal,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
             ),
           ),
         ),
-        const SizedBox(width: AppSpacing.lg),
+        const SizedBox(width: AppSpacing.xxxl),
       ],
     );
   }

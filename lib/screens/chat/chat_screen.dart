@@ -65,7 +65,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
           diperbarui.add(item);
         }
       }
-      if (!ditemukan) return;
+      if (!ditemukan) {
+        _load();
+        return;
+      }
 
       setState(() => _items = diperbarui);
     } catch (_) {
@@ -94,9 +97,20 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final total = items.fold<int>(0, (jumlah, item) => jumlah + item.unreadCount);
       ref.read(chatBadgeProvider.notifier).setTotal(total);
 
+      final selectedBookingId = _terpilih?.bookingId;
+      ChatConversation? selected;
+      if (selectedBookingId != null) {
+        for (final item in items) {
+          if (item.bookingId == selectedBookingId) {
+            selected = item;
+            break;
+          }
+        }
+      }
+
       setState(() {
         _items = items;
-        _terpilih = null;
+        _terpilih = selected;
         _error = null;
         _loading = false;
       });
@@ -254,6 +268,10 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       bookingId: conversation.bookingId,
       title: conversation.namaLain,
       avatarUrl: conversation.foto,
+      onCleared: () {
+        setState(() => _terpilih = null);
+        _load();
+      },
     );
   }
 }
