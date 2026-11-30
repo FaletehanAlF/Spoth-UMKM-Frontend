@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/user_model.dart';
 import '../../providers/auth_provider.dart';
@@ -34,26 +35,29 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   String? _validateNama(String? value) {
+    final t = AppStrings.of(context);
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return 'Nama wajib diisi';
-    if (text.length < 5) return 'Nama minimal 5 karakter';
-    if (text.length > 100) return 'Nama maksimal 100 karakter';
+    if (text.isEmpty) return t.profileNameRequired;
+    if (text.length < 5) return t.profileNameMin;
+    if (text.length > 100) return t.authNameMax;
     return null;
   }
 
   String? _validateEmail(String? value) {
+    final t = AppStrings.of(context);
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return 'Email wajib diisi';
+    if (text.isEmpty) return t.authEmailRequired;
     final regex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-    if (!regex.hasMatch(text)) return 'Format email tidak valid';
-    if (text.length > 150) return 'Email maksimal 150 karakter';
+    if (!regex.hasMatch(text)) return t.authEmailInvalid;
+    if (text.length > 150) return t.authEmailMaxLength;
     return null;
   }
 
   String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) return 'Password wajib diisi';
-    if (value.length < 8) return 'Password minimal 8 karakter';
-    if (value.length > 72) return 'Password maksimal 72 karakter';
+    final t = AppStrings.of(context);
+    if (value == null || value.isEmpty) return t.authPasswordRequired;
+    if (value.length < 8) return t.authPasswordMin;
+    if (value.length > 72) return t.authPasswordMax;
     return null;
   }
 
@@ -68,7 +72,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final formValid = _formKey.currentState!.validate();
 
     if (_role == null) {
-      setState(() => _roleError = 'Pilih salah satu peran');
+      setState(() => _roleError = AppStrings.of(context).authRoleRequired);
     }
 
     if (!formValid || _role == null) return;
@@ -88,9 +92,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
 
     if (success) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
+        SnackBar(
           behavior: SnackBarBehavior.floating,
-          content: Text('Registrasi berhasil, silakan login'),
+          content: Text(AppStrings.of(context).authRegisterSuccess),
         ),
       );
       context.go('/login');
@@ -102,15 +106,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     final authState = ref.watch(authNotifierProvider);
     final isLoading = authState.isLoading;
     final errorMessage = authState.errorMessage;
+    final t = AppStrings.of(context);
 
     return AuthScaffold(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AuthHeader(
-            title: 'Buat Akun Baru',
-            description:
-                'Lengkapi data di bawah untuk mulai menggunakan SPOTH UMKM.',
+          AuthHeader(
+            title: t.authRegisterTitle,
+            description: t.authRegisterDescription,
           ),
           const SizedBox(height: 28),
           Form(
@@ -119,18 +123,18 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AuthField(
-                  label: 'Nama Lengkap',
+                  label: t.profileFullName,
                   controller: _namaController,
-                  hintText: 'Contoh: Budi Santoso',
+                  hintText: t.authNameHint,
                   textInputAction: TextInputAction.next,
                   validator: _validateNama,
                   enabled: !isLoading,
                 ),
                 const SizedBox(height: 16),
                 AuthField(
-                  label: 'Email',
+                  label: t.profileEmail,
                   controller: _emailController,
-                  hintText: 'nama@email.com',
+                  hintText: t.authEmailHint,
                   keyboardType: TextInputType.emailAddress,
                   autocorrect: false,
                   textInputAction: TextInputAction.next,
@@ -139,9 +143,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 const SizedBox(height: 16),
                 AuthField(
-                  label: 'Password',
+                  label: t.authPassword,
                   controller: _passwordController,
-                  hintText: 'Minimal 8 karakter',
+                  hintText: t.authPasswordHintRegister,
                   obscureText: _obscurePassword,
                   textInputAction: TextInputAction.done,
                   onFieldSubmitted: (_) => _submit(),
@@ -154,11 +158,11 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   ),
                 ),
                 const SizedBox(height: 20),
-                const Align(
+                Align(
                   alignment: Alignment.centerLeft,
                   child: Text(
-                    'Pilih Peran',
-                    style: TextStyle(
+                    t.authChooseRole,
+                    style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
                       color: AppColors.darkText,
@@ -167,15 +171,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 const SizedBox(height: 10),
                 AuthRoleOption(
-                  title: 'Pemilik',
-                  description: 'Untuk kamu yang ingin menyewakan tempat usaha.',
+                  title: t.authRoleHost,
+                  description: t.authRoleHostDescription,
                   selected: _role == UserModel.roleHost,
                   onTap: () => _selectRole(UserModel.roleHost),
                 ),
                 const SizedBox(height: 10),
                 AuthRoleOption(
-                  title: 'Penyewa',
-                  description: 'Untuk kamu yang mencari tempat usaha.',
+                  title: t.authRoleTenant,
+                  description: t.authRoleTenantDescription,
                   selected: _role == UserModel.roleTenant,
                   onTap: () => _selectRole(UserModel.roleTenant),
                 ),
@@ -189,7 +193,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ],
                 const SizedBox(height: 20),
                 PrimaryButton(
-                  label: 'Daftar',
+                  label: t.authRegister,
                   isLoading: isLoading,
                   height: 52,
                   borderRadius: 14,
@@ -197,8 +201,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 ),
                 const SizedBox(height: 20),
                 AuthFooterLink(
-                  label: 'Sudah punya akun?',
-                  actionLabel: 'Masuk',
+                  label: t.authHasAccount,
+                  actionLabel: t.authLoginLabel,
                   enabled: !isLoading,
                   onTap: () => context.go('/login'),
                 ),

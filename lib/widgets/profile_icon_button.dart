@@ -1,3 +1,4 @@
+import '../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,7 +16,7 @@ class ProfileIconButton extends ConsumerWidget {
     final image = user?.foto ?? '';
 
     return IconButton(
-      tooltip: 'Profil',
+      tooltip: 'Profil'.tr,
       icon: CircleAvatar(
         radius: 16,
         backgroundColor: AppColors.lightOrange,

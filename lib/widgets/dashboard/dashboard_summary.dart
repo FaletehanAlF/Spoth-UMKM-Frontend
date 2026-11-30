@@ -1,3 +1,4 @@
+import '../../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -26,7 +27,7 @@ class DashboardHeader extends StatelessWidget {
             children: [
               if (sapaan != null)
                 Text(
-                  'Halo, $sapaan',
+                  'Halo, $sapaan'.tr,
                   style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w600,
@@ -34,8 +35,8 @@ class DashboardHeader extends StatelessWidget {
                   ),
                 ),
               const SizedBox(height: 2),
-              const Text(
-                'Ringkasan Usaha',
+              Text(
+                'Ringkasan Usaha'.tr,
                 style: TextStyle(
                   fontSize: 22,
                   height: 1.2,
@@ -109,23 +110,23 @@ class DashboardStats extends StatelessWidget {
     final items = [
       _Statistik(
         ikon: Icons.account_balance_wallet_outlined,
-        label: 'Pendapatan',
+        label: 'Pendapatan'.tr,
         nilai: formatRupiah(summary.totalPendapatan),
       ),
       _Statistik(
         ikon: Icons.storefront_outlined,
-        label: 'Total Tempat',
-        nilai: '${summary.totalTempat}',
+        label: 'Total Tempat'.tr,
+        nilai: '${summary.totalTempat}'.tr,
       ),
       _Statistik(
         ikon: Icons.event_available_outlined,
-        label: 'Penyewaan',
+        label: 'Penyewaan'.tr,
         nilai: '${summary.totalPemesanan}',
       ),
       _Statistik(
         ikon: Icons.check_circle_outline,
-        label: 'Penyewaan Lunas',
-        nilai: '${summary.pemesananLunas}',
+        label: 'Penyewaan Lunas'.tr,
+        nilai: '${summary.pemesananLunas}'.tr,
       ),
     ];
 

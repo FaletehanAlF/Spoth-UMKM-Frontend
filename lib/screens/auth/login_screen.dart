@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/nav_provider.dart';
@@ -69,15 +70,18 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   String? _validateEmail(String? value) {
+    final t = AppStrings.of(context);
     final text = value?.trim() ?? '';
-    if (text.isEmpty) return 'Email wajib diisi';
+    if (text.isEmpty) return t.authEmailRequired;
     final regex = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-    if (!regex.hasMatch(text)) return 'Format email tidak valid';
+    if (!regex.hasMatch(text)) return t.authEmailInvalid;
     return null;
   }
 
   String? _validatePassword(String? value) {
-    if (value == null || value.isEmpty) return 'Password wajib diisi';
+    if (value == null || value.isEmpty) {
+      return AppStrings.of(context).authPasswordRequired;
+    }
     return null;
   }
 
@@ -111,14 +115,15 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     final authState = ref.watch(authNotifierProvider);
     final isLoading = authState.isLoading;
     final errorMessage = authState.errorMessage;
+    final t = AppStrings.of(context);
 
     return AuthScaffold(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const AuthHeader(
-            title: 'Selamat Datang Kembali',
-            description: 'Masuk untuk melanjutkan ke akun SPOTH UMKM Anda.',
+          AuthHeader(
+            title: t.authLoginTitle,
+            description: t.authLoginDescription,
           ),
           const SizedBox(height: 28),
           Form(
@@ -127,9 +132,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 AuthField(
-                  label: 'Email',
+                  label: t.profileEmail,
                   controller: _emailController,
-                  hintText: 'nama@email.com',
+                  hintText: t.authEmailHint,
                   keyboardType: TextInputType.emailAddress,
                   autocorrect: false,
                   textInputAction: TextInputAction.next,
@@ -138,9 +143,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 16),
                 AuthField(
-                  label: 'Password',
+                  label: t.authPassword,
                   controller: _passwordController,
-                  hintText: 'Masukkan password',
+                  hintText: t.authPasswordHint,
                   obscureText: _obscurePassword,
                   textInputAction: TextInputAction.done,
                   onFieldSubmitted: (_) => _submit(),
@@ -187,9 +192,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                               ? null
                               : () =>
                                     setState(() => _rememberMe = !_rememberMe),
-                          child: const Text(
-                            'Ingat saya',
-                            style: TextStyle(
+                          child: Text(
+                            t.authRememberMe,
+                            style: const TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,
                               color: AppColors.darkText,
@@ -206,7 +211,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ],
                 const SizedBox(height: 20),
                 PrimaryButton(
-                  label: 'Masuk',
+                  label: t.authLoginLabel,
                   isLoading: isLoading,
                   height: 52,
                   borderRadius: 14,
@@ -214,8 +219,8 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                 ),
                 const SizedBox(height: 20),
                 AuthFooterLink(
-                  label: 'Belum punya akun?',
-                  actionLabel: 'Daftar',
+                  label: t.authNoAccount,
+                  actionLabel: t.authRegister,
                   enabled: !isLoading,
                   onTap: () => context.go('/register'),
                 ),

@@ -1,3 +1,4 @@
+import '../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
 
@@ -15,7 +16,7 @@ class SuccessCheckAnimation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'Pembayaran berhasil',
+      label: 'Pembayaran berhasil'.tr,
       child: SizedBox(
         width: size,
         height: size,

@@ -1,3 +1,4 @@
+import '../../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -17,7 +18,7 @@ class KelolaTempatScreen extends ConsumerWidget {
       appBar: const SpothAppBar(showRiwayat: true, showNotification: true),
       floatingActionButton: FloatingActionButton.extended(
         icon: const Icon(Icons.add),
-        label: const Text('Tambah Tempat'),
+        label: Text('Tambah Tempat'.tr),
         onPressed: () async {
           final saved = await context.push('/place-form');
           if (saved == true && context.mounted) {

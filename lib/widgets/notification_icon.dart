@@ -1,3 +1,4 @@
+import '../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -20,7 +21,7 @@ class NotificationIconButton extends ConsumerWidget {
         backgroundColor: AppColors.danger,
         child: const Icon(Icons.notifications_outlined),
       ),
-      tooltip: 'Notifikasi',
+      tooltip: 'Notifikasi'.tr,
       onPressed: () => context.push('/notifications'),
     );
   }

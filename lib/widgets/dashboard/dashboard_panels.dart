@@ -1,3 +1,4 @@
+import '../../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,8 +33,8 @@ class QuickActions extends ConsumerWidget {
               width: lebarItem,
               child: _Aksi(
                 ikon: Icons.storefront_outlined,
-                judul: 'Kelola Tempat',
-                keterangan: 'Tambah dan atur tempat usaha',
+                judul: 'Kelola Tempat'.tr,
+                keterangan: 'Tambah dan atur tempat usaha'.tr,
                 onTap: () => pindah(MainTab.kelolaTempat),
               ),
             ),
@@ -41,8 +42,8 @@ class QuickActions extends ConsumerWidget {
               width: lebarItem,
               child: _Aksi(
                 ikon: Icons.receipt_long_outlined,
-                judul: 'Riwayat Penyewaan',
-                keterangan: 'Pantau status setiap sewa',
+                judul: 'Riwayat Penyewaan'.tr,
+                keterangan: 'Pantau status setiap sewa'.tr,
                 onTap: () => pindah(MainTab.booking),
               ),
             ),
@@ -151,9 +152,9 @@ class RecentBookings extends ConsumerWidget {
         children: [
           Row(
             children: [
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Pemesanan Terbaru',
+                  'Pemesanan Terbaru'.tr,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -163,7 +164,7 @@ class RecentBookings extends ConsumerWidget {
               ),
               TextButton(
                 onPressed: bukaSemua,
-                child: const Text('Lihat semua'),
+                child: Text('Lihat semua'.tr),
               ),
             ],
           ),
@@ -178,17 +179,17 @@ class RecentBookings extends ConsumerWidget {
             ),
             error: (error, _) => _Pesan(
               ikon: Icons.wifi_off,
-              teks: 'Gagal memuat pemesanan.',
-              aksi: 'Coba lagi',
+              teks: 'Gagal memuat pemesanan.'.tr,
+              aksi: 'Coba lagi'.tr,
               onAksi: () => ref.read(bookingsProvider.notifier).refresh(),
             ),
             data: (items) {
               final terbaru = items.take(3).toList();
 
               if (terbaru.isEmpty) {
-                return const _Pesan(
+                return _Pesan(
                   ikon: Icons.event_note_outlined,
-                  teks: 'Belum ada pemesanan masuk.',
+                  teks: 'Belum ada pemesanan masuk.'.tr,
                 );
               }
 
@@ -226,7 +227,7 @@ class _BarisPemesanan extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  booking.namaTempat ?? 'Tempat',
+                  booking.namaTempat ?? 'Tempat'.tr,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -238,7 +239,7 @@ class _BarisPemesanan extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(
                   '${booking.namaTenant ?? 'Penyewa'} · '
-                  '${formatDateString(booking.tanggalMulai)}',
+                  '${formatDateString(booking.tanggalMulai)}'.tr,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
@@ -279,16 +280,16 @@ class _LencanaStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (latar, teks, label) = switch (status) {
-      'LUNAS' => (AppColors.sageTint, AppColors.success, 'Lunas'),
+      'LUNAS' => (AppColors.sageTint, AppColors.success, 'Lunas'.tr),
       'MENUNGGU_PEMBAYARAN' => (
         AppColors.lightOrange,
         AppColors.primaryInk,
-        'Menunggu bayar',
+        'Menunggu bayar'.tr,
       ),
       'DIBATALKAN' => (
         AppColors.danger.withValues(alpha: 0.1),
         AppColors.danger,
-        'Dibatalkan',
+        'Dibatalkan'.tr,
       ),
       _ => (AppColors.surfaceMuted, AppColors.secondaryText, status),
     };

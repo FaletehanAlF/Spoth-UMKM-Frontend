@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import '../core/localization/app_strings.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
@@ -39,7 +40,7 @@ class _EPassSheetState extends ConsumerState<EPassSheet> {
       final token = ref.read(authNotifierProvider.select((s) => s.token));
       if (token == null) {
         setState(() {
-          _error = 'Sesi berakhir. Silakan masuk kembali.';
+          _error = 'Sesi berakhir. Silakan masuk kembali.'.tr;
           _loading = false;
         });
         return;
@@ -57,7 +58,7 @@ class _EPassSheetState extends ConsumerState<EPassSheet> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'Gagal memuat E-Pass';
+        _error = 'Gagal memuat E-Pass'.tr;
         _loading = false;
       });
     }
@@ -118,8 +119,8 @@ class _SheetIsi extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'E-Pass',
+                    Text(
+                      'E-Pass'.tr,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w800,
@@ -170,9 +171,9 @@ class _SheetIsi extends StatelessWidget {
             ),
           ),
           const SizedBox(height: AppSpacing.sm),
-          const Center(
+          Center(
             child: Text(
-              'Tunjukkan kode ini di lokasi untuk verifikasi',
+              'Tunjukkan kode ini di lokasi untuk verifikasi'.tr,
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 11.5,
@@ -190,36 +191,36 @@ class _SheetIsi extends StatelessWidget {
             ),
             child: Column(
               children: [
-                _BarisInfo(label: 'Penyewa', nilai: epass.namaTenant ?? '-'),
-                _BarisInfo(label: 'Pemilik', nilai: epass.namaHost ?? '-'),
-                _BarisInfo(label: 'Jenis usaha', nilai: epass.jenisUsaha),
+                _BarisInfo(label: 'Penyewa'.tr, nilai: epass.namaTenant ?? '-'),
+                _BarisInfo(label: 'Pemilik'.tr, nilai: epass.namaHost ?? '-'),
+                _BarisInfo(label: 'Jenis usaha'.tr, nilai: epass.jenisUsaha),
                 _BarisInfo(
-                  label: 'Periode',
+                  label: 'Periode'.tr,
                   nilai:
                       '${formatDateString(epass.tanggalMulai)} – '
-                      '${formatDateString(epass.tanggalSelesai)}',
+                      '${formatDateString(epass.tanggalSelesai)}'.tr,
                 ),
                 _BarisInfo(
-                  label: 'Durasi',
+                  label: 'Durasi'.tr,
                   nilai: labelDurasi(epass.tipeDurasi, epass.jumlahDurasi),
                 ),
                 _BarisInfo(
-                  label: 'Lokasi',
+                  label: 'Lokasi'.tr,
                   nilai: '${epass.alamat}, ${epass.kecamatan}',
                 ),
                 _BarisInfo(
-                  label: 'Total',
+                  label: 'Total'.tr,
                   nilai: formatRupiah(epass.totalHarga),
                 ),
                 _BarisInfo(
-                  label: 'Biaya admin',
+                  label: 'Biaya admin'.tr,
                   nilai: formatRupiah(epass.adminFee),
                 ),
                 _BarisInfo(
-                  label: 'Metode',
+                  label: 'Metode'.tr,
                   nilai: _metodeLabel(epass.metodePembayaran),
                 ),
-                _BarisInfo(label: 'Status', nilai: epass.status),
+                _BarisInfo(label: 'Status'.tr, nilai: epass.status),
               ],
             ),
           ),
@@ -238,8 +239,8 @@ class _SheetIsi extends StatelessWidget {
                   borderRadius: BorderRadius.circular(AppRadius.md),
                 ),
               ),
-              child: const Text(
-                'Tutup',
+              child: Text(
+                'Tutup'.tr,
                 style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700),
               ),
             ),
@@ -288,16 +289,16 @@ class _TeksEpass extends StatelessWidget {
       child: ExpansionTile(
         tilePadding: EdgeInsets.zero,
         childrenPadding: EdgeInsets.zero,
-        title: const Text(
-          'Teks E-Pass',
+        title: Text(
+          'Teks E-Pass'.tr,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
             color: AppColors.charcoal,
           ),
         ),
-        subtitle: const Text(
-          'Bisa disalin atau dicetak',
+        subtitle: Text(
+          'Bisa disalin atau dicetak'.tr,
           style: TextStyle(fontSize: 11.5, color: AppColors.secondaryText),
         ),
         children: [
@@ -358,7 +359,7 @@ class _SheetError extends StatelessWidget {
               foregroundColor: AppColors.primaryInk,
               side: const BorderSide(color: AppColors.neutralBorder),
             ),
-            child: const Text('Coba Lagi'),
+            child: Text('Coba Lagi'.tr),
           ),
         ],
       ),
@@ -443,15 +444,15 @@ String _metodeLabel(String? metode) {
     'OVO' => 'OVO',
     'GOPAY' => 'GoPay',
     'SHOPEEPAY' => 'ShopeePay',
-    'SIMULASI' => 'Simulasi',
-    'TRANSFER' => 'Transfer Bank',
+    'SIMULASI' => 'Simulasi'.tr,
+    'TRANSFER' => 'Transfer Bank'.tr,
     'QRIS' => 'QRIS',
-    'TUNAI' => 'Tunai',
-    'MIDTRANS' => 'Midtrans',
-    'BANK_TRANSFER' => 'Transfer Bank',
+    'TUNAI' => 'Tunai'.tr,
+    'MIDTRANS' => 'Midtrans'.tr,
+    'BANK_TRANSFER' => 'Transfer Bank'.tr,
     'ECHANNEL' => 'Mandiri Bill',
-    'CREDIT_CARD' => 'Kartu Kredit',
-    'CSTORE' => 'Gerai Retail',
+    'CREDIT_CARD' => 'Kartu Kredit'.tr,
+    'CSTORE' => 'Gerai Retail'.tr,
     _ => metode ?? '-',
   };
 }

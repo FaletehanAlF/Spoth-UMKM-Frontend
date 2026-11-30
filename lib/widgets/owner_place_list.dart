@@ -1,4 +1,5 @@
-﻿import 'dart:async';
+﻿import '../core/localization/app_strings.dart';
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -70,8 +71,8 @@ class _OwnerPlaceListState extends ConsumerState<OwnerPlaceList> {
           loading: () => const PlaceListSkeleton(count: 3),
           error: (error, _) => EmptyState(
             icon: Icons.error_outline,
-            title: 'Gagal memuat daftar tempat',
-            message: 'Periksa koneksi internet Anda lalu tarik ke bawah untuk mencoba lagi.',
+            title: 'Gagal memuat daftar tempat'.tr,
+            message: 'Periksa koneksi internet Anda lalu tarik ke bawah untuk mencoba lagi.'.tr,
           ),
           data: (items) {
             if (items.isEmpty) {
@@ -147,8 +148,8 @@ class _SearchField extends StatelessWidget {
               controller: controller,
               onChanged: onChanged,
               style: const TextStyle(fontSize: 14, color: AppColors.darkText),
-              decoration: const InputDecoration(
-                hintText: 'Cari nama atau kecamatan tempat...',
+              decoration: InputDecoration(
+                hintText: 'Cari nama atau kecamatan tempat...'.tr,
                 border: InputBorder.none,
                 enabledBorder: InputBorder.none,
                 focusedBorder: InputBorder.none,
@@ -161,7 +162,7 @@ class _SearchField extends StatelessWidget {
           if (controller.text.isNotEmpty)
             IconButton(
               icon: const Icon(Icons.clear, size: 18),
-              tooltip: 'Bersihkan',
+              tooltip: 'Bersihkan'.tr,
               color: AppColors.secondaryText,
               onPressed: onClear,
             )
@@ -199,8 +200,8 @@ class _EmptyPlaces extends StatelessWidget {
                   color: AppColors.primaryDeep,
                 ),
                 const SizedBox(height: 12),
-                const Text(
-                  'Tidak ada tempat yang cocok',
+                Text(
+                  'Tidak ada tempat yang cocok'.tr,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 15,
@@ -209,8 +210,8 @@ class _EmptyPlaces extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 4),
-                const Text(
-                  'Coba kata kunci lain.',
+                Text(
+                  'Coba kata kunci lain.'.tr,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 12.5,
@@ -219,7 +220,7 @@ class _EmptyPlaces extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
-                TextButton(onPressed: onReset, child: const Text('Reset')),
+                TextButton(onPressed: onReset, child: Text('Reset'.tr)),
               ],
             ),
           ),
@@ -229,7 +230,7 @@ class _EmptyPlaces extends StatelessWidget {
 
     return SizedBox(
       height: tinggi,
-      child: const Center(
+      child: Center(
         child: Padding(
           padding: EdgeInsets.all(20),
           child: Column(
@@ -238,7 +239,7 @@ class _EmptyPlaces extends StatelessWidget {
               Icon(Icons.storefront, size: 40, color: AppColors.primaryDeep),
               SizedBox(height: 12),
               Text(
-                'Belum ada tempat',
+                'Belum ada tempat'.tr,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 15,
@@ -248,7 +249,7 @@ class _EmptyPlaces extends StatelessWidget {
               ),
               SizedBox(height: 4),
               Text(
-                'Tambahkan tempat usaha pertama Anda dengan tombol "Tambah Tempat".',
+                'Tambahkan tempat usaha pertama Anda dengan tombol "Tambah Tempat".'.tr,
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 12.5,
@@ -284,17 +285,17 @@ class _OwnerPlaceCardState extends ConsumerState<_OwnerPlaceCard> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: const Text('Hapus tempat ini?'),
-        content: const Text('Tempat yang dihapus tidak dapat dikembalikan.'),
+        title: Text('Hapus tempat ini?'.tr),
+        content: Text('Tempat yang dihapus tidak dapat dikembalikan.'.tr),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(false),
-            child: const Text('Batal'),
+            child: Text('Batal'.tr),
           ),
           TextButton(
             onPressed: () => Navigator.of(dialogContext).pop(true),
-            child: const Text(
-              'Hapus',
+            child: Text(
+              'Hapus'.tr,
               style: TextStyle(color: AppColors.danger),
             ),
           ),
@@ -319,11 +320,11 @@ class _OwnerPlaceCardState extends ConsumerState<_OwnerPlaceCard> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('Tempat berhasil dihapus')));
+      ).showSnackBar(SnackBar(content: Text('Tempat berhasil dihapus'.tr)));
     } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Gagal menghapus tempat.')),
+          SnackBar(content: Text('Gagal menghapus tempat.'.tr)),
         );
       }
     } finally {
@@ -444,8 +445,8 @@ class _OwnerPlaceCardState extends ConsumerState<_OwnerPlaceCard> {
                           color: AppColors.sageTint,
                           borderRadius: BorderRadius.circular(AppRadius.sm),
                         ),
-                        child: const Text(
-                          'Sudah disewa',
+                        child: Text(
+                          'Sudah disewa'.tr,
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
@@ -483,8 +484,8 @@ class _OwnerPlaceCardState extends ConsumerState<_OwnerPlaceCard> {
             onPressed: _acting ? null : _showKelolaSheet,
             icon: const Icon(Icons.more_vert),
             tooltip: place.sudahDiSewa
-                ? 'Tempat sudah di sewa'
-                : 'Kelola Tempat',
+                ? 'Tempat sudah di sewa'.tr
+                : 'Kelola Tempat'.tr,
             color: AppColors.secondaryText,
           ),
         ],
@@ -556,7 +557,7 @@ class _KelolaSheet extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             Text(
-              'Aksi Tempat',
+              'Aksi Tempat'.tr,
               style: AppFonts.heading(
                 fontSize: 20,
                 weight: 600,
@@ -576,14 +577,14 @@ class _KelolaSheet extends StatelessWidget {
             const SizedBox(height: 10),
             _KelolaAction(
               icon: Icons.edit_outlined,
-              label: 'Ubah Data Tempat',
-              keterangan: 'Ubah nama, harga, foto, dan keterangan tempat',
+              label: 'Ubah Data Tempat'.tr,
+              keterangan: 'Ubah nama, harga, foto, dan keterangan tempat'.tr,
               onTap: () => Navigator.of(context).pop(_AksiKelola.ubah),
             ),
             _KelolaAction(
               icon: Icons.delete_outline,
-              label: 'Hapus Tempat',
-              keterangan: 'Tempat yang dihapus tidak dapat dikembalikan',
+              label: 'Hapus Tempat'.tr,
+              keterangan: 'Tempat yang dihapus tidak dapat dikembalikan'.tr,
               warna: AppColors.danger,
               onTap: () => Navigator.of(context).pop(_AksiKelola.hapus),
             ),
@@ -592,7 +593,7 @@ class _KelolaSheet extends StatelessWidget {
               width: double.infinity,
               child: TextButton(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Batal'),
+                child: Text('Batal'.tr),
               ),
             ),
           ],

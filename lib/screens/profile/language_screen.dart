@@ -102,9 +102,7 @@ class LanguageScreen extends ConsumerWidget {
       ..hideCurrentSnackBar()
       ..showSnackBar(
         SnackBar(
-          content: Text(
-            t.isEnglish ? 'Language changed to English.' : 'Bahasa diubah ke Indonesia.',
-          ),
+          content: Text(t.languageChanged),
         ),
       );
   }

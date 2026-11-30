@@ -1,6 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_layout.dart';
 import '../../providers/auth_provider.dart';
@@ -19,6 +20,7 @@ class DashboardScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authNotifierProvider).user;
     final summary = ref.watch(hostSummaryProvider);
+    final t = AppStrings.of(context);
 
     Future<void> muatUlang() async {
       await ref.read(hostSummaryProvider.notifier).refresh();
@@ -47,22 +49,18 @@ class DashboardScreen extends ConsumerWidget {
                       loading: () => const DashboardStatsSkeleton(),
                       error: (error, _) => EmptyState(
                         icon: Icons.wifi_off,
-                        title: 'Gagal memuat ringkasan',
-                        message:
-                            'Koneksi ke server terputus. Periksa internetmu '
-                            'lalu coba lagi.',
-                        actionLabel: 'Coba lagi',
+                        title: t.dashboardLoadFailed,
+                        message: t.dashboardLoadFailedMessage,
+                        actionLabel: t.commonRetry,
                         onAction: muatUlang,
                       ),
                       data: (value) {
                         if (value == null) {
                           return EmptyState(
                             icon: Icons.storefront_outlined,
-                            title: 'Belum ada ringkasan',
-                            message:
-                                'Tambahkan tempat usaha pertama untuk mulai '
-                                'melihat ringkasan di sini.',
-                            actionLabel: 'Muat ulang',
+                            title: t.dashboardEmpty,
+                            message: t.dashboardEmptyMessage,
+                            actionLabel: t.dashboardReload,
                             onAction: muatUlang,
                           );
                         }
@@ -74,7 +72,7 @@ class DashboardScreen extends ConsumerWidget {
                             const SizedBox(height: AppSpacing.xl),
                             RevenueSection(summary: value),
                             const SizedBox(height: AppSpacing.xxl),
-                            const _Judul(teks: 'Aksi cepat'),
+                            _Judul(teks: t.dashboardQuickActions),
                             const SizedBox(height: AppSpacing.md),
                             const QuickActions(),
                             const SizedBox(height: AppSpacing.xxl),

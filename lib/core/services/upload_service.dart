@@ -5,6 +5,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
+import '../localization/app_strings.dart';
 import 'api_service.dart';
 
 final uploadServiceProvider = Provider<UploadService>((ref) {
@@ -83,9 +84,9 @@ class UploadService {
         publicId: data['public_id'] as String?,
       );
     } on DioException {
-      throw const ApiException(
+      throw ApiException(
         statusCode: 0,
-        message: 'Gagal mengunggah gambar. Silakan coba lagi.',
+        message: 'Gagal mengunggah gambar. Silakan coba lagi.'.tr,
       );
     }
   }

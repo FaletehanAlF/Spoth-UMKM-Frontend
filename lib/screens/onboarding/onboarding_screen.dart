@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
@@ -22,21 +23,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final List<_OnboardingPage> _pages = const [
     _OnboardingPage(
       imagePath: 'assets/referensi/onboarding 1.png',
-      title: 'Temukan tempat usaha yang sesuai kebutuhan.',
-      subtitle:
-          'Jelajahi berbagai pilihan lapak, teras, dan booth untuk usaha Anda.',
+      titleKey: _OnboardingKey.title1,
+      subtitleKey: _OnboardingKey.subtitle1,
     ),
     _OnboardingPage(
       imagePath: 'assets/referensi/onboarding 2.png',
-      title: 'Jelajahi berbagai pilihan tempat usaha.',
-      subtitle:
-          'Lihat detail, foto, harga, dan ketersediaan tempat secara lengkap.',
+      titleKey: _OnboardingKey.title2,
+      subtitleKey: _OnboardingKey.subtitle2,
     ),
     _OnboardingPage(
       imagePath: 'assets/referensi/onboarding 3.png',
-      title: 'Sewa tempat usaha dengan mudah dan praktis.',
-      subtitle:
-          'Pesan dan kelola sewa tempat usaha Anda langsung dari aplikasi.',
+      titleKey: _OnboardingKey.title3,
+      subtitleKey: _OnboardingKey.subtitle3,
     ),
   ];
 
@@ -66,6 +64,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final isLast = _currentPage == _pages.length - 1;
+    final t = AppStrings.of(context);
 
     return Scaffold(
       backgroundColor: AppColors.canvas,
@@ -79,11 +78,11 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: _complete,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
                     child: Text(
-                      'Lewati',
-                      style: TextStyle(
+                      t.onboardingSkip,
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w600,
                         color: AppColors.primaryInk,
@@ -136,7 +135,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                       ),
                                     SizedBox(height: iconSize * 0.25),
                                     Text(
-                                      page.title,
+                                      _titleFor(t, page.titleKey),
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(
                                         fontSize: 21,
@@ -148,7 +147,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                                     ),
                                     const SizedBox(height: 12),
                                     Text(
-                                      page.subtitle,
+                                      _subtitleFor(t, page.subtitleKey),
                                       textAlign: TextAlign.center,
                                       style: const TextStyle(
                                         fontSize: 14,
@@ -196,7 +195,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                     width: double.infinity,
                     child: ElevatedButton(
                       onPressed: _next,
-                      child: Text(isLast ? 'Mulai' : 'Selanjutnya'),
+                      child: Text(isLast ? t.onboardingStart : t.onboardingNext),
                     ),
                   ),
                 ),
@@ -213,12 +212,39 @@ class _OnboardingPage {
   const _OnboardingPage({
     this.icon,
     this.imagePath,
-    required this.title,
-    required this.subtitle,
+    required this.titleKey,
+    required this.subtitleKey,
   }) : assert(icon != null || imagePath != null);
 
   final IconData? icon;
   final String? imagePath;
-  final String title;
-  final String subtitle;
+  final _OnboardingKey titleKey;
+  final _OnboardingKey subtitleKey;
+}
+
+enum _OnboardingKey {
+  title1,
+  subtitle1,
+  title2,
+  subtitle2,
+  title3,
+  subtitle3,
+}
+
+String _titleFor(AppStrings t, _OnboardingKey key) {
+  return switch (key) {
+    _OnboardingKey.title1 => t.onboarding1Title,
+    _OnboardingKey.title2 => t.onboarding2Title,
+    _OnboardingKey.title3 => t.onboarding3Title,
+    _ => '',
+  };
+}
+
+String _subtitleFor(AppStrings t, _OnboardingKey key) {
+  return switch (key) {
+    _OnboardingKey.subtitle1 => t.onboarding1Subtitle,
+    _OnboardingKey.subtitle2 => t.onboarding2Subtitle,
+    _OnboardingKey.subtitle3 => t.onboarding3Subtitle,
+    _ => '',
+  };
 }

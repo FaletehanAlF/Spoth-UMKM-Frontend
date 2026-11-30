@@ -33,6 +33,27 @@ Widget _halaman(Widget child) {
   );
 }
 
+class _ContohTeks extends ConsumerWidget {
+  const _ContohTeks();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    ref.watch(languageProvider);
+
+    return Column(
+      children: [
+        TextButton(
+          onPressed: () => ref
+              .read(languageProvider.notifier)
+              .setLanguage(AppLanguage.english),
+          child: const Text('English'),
+        ),
+        Text('Bayar dengan Midtrans'.tr),
+      ],
+    );
+  }
+}
+
 void main() {
   test('kode bahasa yang tidak dikenal kembali ke Indonesia', () {
     expect(AppLanguage.fromCode(null), AppLanguage.indonesia);
@@ -61,6 +82,36 @@ void main() {
 
     expect(menuId.first.label, 'Beranda');
     expect(menuEn.first.label, 'Home');
+  });
+
+  test('terjemahan mengikuti bahasa aktif lalu kembali ke Indonesia', () {
+    expect('Bayar dengan Midtrans'.tr, 'Bayar dengan Midtrans');
+
+    aturBahasaTerjemahan('en');
+    expect('Bayar dengan Midtrans'.tr, 'Pay with Midtrans');
+    expect('Pembayaran'.tr, 'Payment');
+    expect('Maksimal 6 '.tr + 'foto'.tr, 'Maximum 6 photos');
+
+    aturBahasaTerjemahan('id');
+    expect('Bayar dengan Midtrans'.tr, 'Bayar dengan Midtrans');
+  });
+
+  testWidgets('memilih English mengubah terjemahan seluruh aplikasi', (
+    tester,
+  ) async {
+    aturBahasaTerjemahan('id');
+    addTearDown(() => aturBahasaTerjemahan('id'));
+
+    await tester.pumpWidget(_halaman(const _ContohTeks()));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Bayar dengan Midtrans'), findsOneWidget);
+
+    await tester.tap(find.text('English'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Pay with Midtrans'), findsOneWidget);
+    expect(find.text('Bayar dengan Midtrans'), findsNothing);
   });
 
   testWidgets('halaman bahasa menampilkan dua pilihan dan bisa diganti', (

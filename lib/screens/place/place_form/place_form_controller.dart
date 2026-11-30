@@ -1,3 +1,4 @@
+import '../../../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:geocoding/geocoding.dart';
@@ -96,8 +97,8 @@ class PlaceFormController extends ChangeNotifier {
 
   String _pesanError(Exception error) {
     if (error is ApiException) return error.message;
-    if (error is FormatException) return 'Respons daftar kategori tidak valid';
-    return 'Gagal memuat kategori';
+    if (error is FormatException) return 'Respons daftar kategori tidak valid'.tr;
+    return 'Gagal memuat kategori'.tr;
   }
 
   Future<void> _loadExisting() async {
@@ -135,7 +136,7 @@ class PlaceFormController extends ChangeNotifier {
         ..clear()
         ..addAll(place.foto.map((url) => PhotoItem.existing(url: url)));
     } catch (_) {
-      loadError = 'Gagal memuat data tempat';
+      loadError = 'Gagal memuat data tempat'.tr;
     } finally {
       loading = false;
       notifyListeners();
@@ -180,7 +181,7 @@ class PlaceFormController extends ChangeNotifier {
 
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        return 'Aktifkan layanan lokasi (GPS) dulu.';
+        return 'Aktifkan layanan lokasi (GPS) dulu.'.tr;
       }
 
       var izin = await Geolocator.checkPermission();
@@ -190,7 +191,7 @@ class PlaceFormController extends ChangeNotifier {
 
       if (izin == LocationPermission.denied ||
           izin == LocationPermission.deniedForever) {
-        return 'Izin lokasi ditolak. Isi alamat manual atau beri izin.';
+        return 'Izin lokasi ditolak. Isi alamat manual atau beri izin.'.tr;
       }
 
       final posisi = await Geolocator.getCurrentPosition(
@@ -206,7 +207,7 @@ class PlaceFormController extends ChangeNotifier {
 
       return null;
     } catch (_) {
-      return 'Gagal mengambil lokasi saat ini. Isi alamat manual.';
+      return 'Gagal mengambil lokasi saat ini. Isi alamat manual.'.tr;
     } finally {
       membacaLokasi = false;
       notifyListeners();
@@ -217,7 +218,7 @@ class PlaceFormController extends ChangeNotifier {
   Future<String?> cariKoordinatDariAlamat() async {
     final alamat = alamatController.text.trim();
     if (alamat.isEmpty) {
-      return 'Isi alamat lengkap dulu.';
+      return 'Isi alamat lengkap dulu.'.tr;
     }
 
     membacaLokasi = true;
@@ -226,14 +227,14 @@ class PlaceFormController extends ChangeNotifier {
     try {
       final hasil = await Geocoding().locationFromAddress(alamat);
       if (hasil.isEmpty) {
-        return 'Koordinat tidak ditemukan untuk alamat ini.';
+        return 'Koordinat tidak ditemukan untuk alamat ini.'.tr;
       }
 
       latitude = hasil.first.latitude;
       longitude = hasil.first.longitude;
       return null;
     } catch (_) {
-      return 'Koordinat tidak ditemukan. Cek alamat atau isi manual.';
+      return 'Koordinat tidak ditemukan. Cek alamat atau isi manual.'.tr;
     } finally {
       membacaLokasi = false;
       notifyListeners();
@@ -280,12 +281,12 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
 
   Future<String?> tambahFoto(ImageSource sumber) async {
     if (photos.length >= maxPhotos) {
-      return 'Maksimal $maxPhotos foto.';
+      return 'Maksimal $maxPhotos foto.'.tr;
     }
 
     if (sumber == ImageSource.camera) {
       final izin = await PermissionService.ensureCameraPermission();
-      if (!izin) return 'Izin kamera tidak diizinkan.';
+      if (!izin) return 'Izin kamera tidak diizinkan.'.tr;
     }
 
     try {
@@ -297,17 +298,17 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
       if (picked == null) return null;
 
       if (await picked.length() > maxPhotoBytes) {
-        return 'Ukuran foto maksimal ${maxPhotoBytes ~/ (1024 * 1024)} MB.';
+        return 'Ukuran foto maksimal ${maxPhotoBytes ~/ (1024 * 1024)} MB.'.tr;
       }
 
       final nama = picked.name.isNotEmpty
           ? picked.name
-          : 'foto_${DateTime.now().millisecondsSinceEpoch}.jpg';
+          : 'foto_${DateTime.now().millisecondsSinceEpoch}.jpg'.tr;
       final titik = nama.lastIndexOf('.');
       final ext = titik >= 0 ? nama.substring(titik + 1).toLowerCase() : '';
 
       if (!_allowedExtensions.contains(ext)) {
-        return 'Format foto harus JPG, JPEG, PNG, atau WEBP.';
+        return 'Format foto harus JPG, JPEG, PNG, atau WEBP.'.tr;
       }
 
       photos.add(
@@ -316,7 +317,7 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
       notifyListeners();
       return null;
     } catch (_) {
-      return 'Gagal memilih foto. Coba lagi.';
+      return 'Gagal memilih foto. Coba lagi.'.tr;
     }
   }
 
@@ -327,17 +328,17 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
 
   Future<HasilSimpan> simpan() async {
     if (submitting) {
-      return const HasilSimpan(false, 'Sedang menyimpan.');
+      return HasilSimpan(false, 'Sedang menyimpan.'.tr);
     }
 
     if (photos.isEmpty) {
-      return const HasilSimpan(false, 'Tambahkan minimal 1 foto tempat.');
+      return HasilSimpan(false, 'Tambahkan minimal 1 foto tempat.'.tr);
     }
 
     if (!paketMingguan && !paketBulanan) {
-      return const HasilSimpan(
+      return HasilSimpan(
         false,
-        'Aktifkan minimal satu paket: mingguan atau bulanan.',
+        'Aktifkan minimal satu paket: mingguan atau bulanan.'.tr,
       );
     }
 
@@ -349,19 +350,19 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
         : null;
 
     if (paketMingguan && (hargaMingguan == null || hargaMingguan <= 0)) {
-      return const HasilSimpan(false, 'Harga paket mingguan tidak valid.');
+      return HasilSimpan(false, 'Harga paket mingguan tidak valid.'.tr);
     }
 
     if (paketBulanan && (hargaBulanan == null || hargaBulanan <= 0)) {
-      return const HasilSimpan(false, 'Harga paket bulanan tidak valid.');
+      return HasilSimpan(false, 'Harga paket bulanan tidak valid.'.tr);
     }
 
     if (nilaiKategori.trim().isEmpty) {
-      return const HasilSimpan(false, 'Kategori tempat wajib diisi.');
+      return HasilSimpan(false, 'Kategori tempat wajib diisi.'.tr);
     }
 
     if (nilaiKategori.trim().length > 50) {
-      return const HasilSimpan(false, 'Kategori maksimal 50 karakter.');
+      return HasilSimpan(false, 'Kategori maksimal 50 karakter.'.tr);
     }
 
     submitting = true;
@@ -370,7 +371,7 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
     try {
       final token = ref.read(authNotifierProvider.select((s) => s.token));
       if (token == null) {
-        return const HasilSimpan(false, 'Sesi login berakhir. Masuk ulang.');
+        return HasilSimpan(false, 'Sesi login berakhir. Masuk ulang.'.tr);
       }
 
       final fotoUrls = <String>[
@@ -386,14 +387,14 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
               .read(uploadServiceProvider)
               .uploadPhoto(
                 token: token,
-                filename: foto.filename ?? 'foto.jpg',
+                filename: foto.filename ?? 'foto.jpg'.tr,
                 bytes: foto.bytes!,
               );
           fotoUrls.add(hasil.secureUrl);
         } catch (_) {
-          return const HasilSimpan(
+          return HasilSimpan(
             false,
-            'Gagal mengunggah foto. Periksa koneksi lalu coba lagi.',
+            'Gagal mengunggah foto. Periksa koneksi lalu coba lagi.'.tr,
           );
         }
       }
@@ -429,10 +430,10 @@ bool _teksBersih(String? s) => s != null && s.trim().isNotEmpty;
 
       return HasilSimpan(
         true,
-        isEditing ? 'Tempat berhasil diperbarui.' : 'Tempat berhasil ditambahkan.',
+        isEditing ? 'Tempat berhasil diperbarui.'.tr : 'Tempat berhasil ditambahkan.'.tr,
       );
     } catch (_) {
-      return const HasilSimpan(false, 'Gagal menyimpan tempat. Coba lagi.');
+      return HasilSimpan(false, 'Gagal menyimpan tempat. Coba lagi.'.tr);
     } finally {
       submitting = false;
       notifyListeners();

@@ -1,3 +1,4 @@
+import '../../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -73,7 +74,7 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'Gagal memuat riwayat';
+        _error = 'Gagal memuat riwayat'.tr;
         _loading = false;
       });
     }
@@ -106,10 +107,10 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
     final page = Scaffold(
       backgroundColor: AppColors.canvas,
       appBar: SpothAppBar(
-        title: Text(isHost ? 'Riwayat Penyewaan' : 'Riwayat Saya'),
+        title: Text(isHost ? 'Riwayat Penyewaan'.tr : 'Riwayat Saya'.tr),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back_rounded),
-          tooltip: 'Kembali',
+          tooltip: 'Kembali'.tr,
           onPressed: () {
             if (Navigator.of(context).canPop()) {
               Navigator.of(context).pop();
@@ -142,8 +143,8 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
                   child: EmptyState(
                     icon: Icons.wifi_off,
                     title: _error!,
-                    message: 'Periksa koneksi internet Anda lalu coba lagi.',
-                    actionLabel: 'Coba Lagi',
+                    message: 'Periksa koneksi internet Anda lalu coba lagi.'.tr,
+                    actionLabel: 'Coba Lagi'.tr,
                     onAction: _load,
                   ),
                 ),
@@ -173,8 +174,8 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
                       const SizedBox(height: 16),
                       Text(
                         isHost
-                            ? 'Belum Ada Penyewaan Masuk'
-                            : 'Belum Ada Riwayat',
+                            ? 'Belum Ada Penyewaan Masuk'.tr
+                            : 'Belum Ada Riwayat'.tr,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 16,
@@ -186,8 +187,8 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
                       Text(
                         isHost
                             ? 'Penyewaan dari penyewa akan tampil di sini '
-                                  'setelah lunas.'
-                            : 'Penyewaan yang sudah lunas akan tampil di sini.',
+                                  'setelah lunas.'.tr
+                            : 'Penyewaan yang sudah lunas akan tampil di sini.'.tr,
                         textAlign: TextAlign.center,
                         style: const TextStyle(
                           fontSize: 13,
@@ -218,7 +219,7 @@ class _RiwayatScreenState extends ConsumerState<RiwayatScreen> {
                           context.go('/home');
                         },
                         child: Text(
-                          isHost ? 'Lihat Penyewaan Masuk' : 'Cari Tempat',
+                          isHost ? 'Lihat Penyewaan Masuk'.tr : 'Cari Tempat'.tr,
                           maxLines: 1,
                           softWrap: false,
                           overflow: TextOverflow.ellipsis,
@@ -283,9 +284,9 @@ class _RiwayatCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final judul = isHost
-        ? (booking.namaTempat ?? 'Tempat')
-        : (booking.namaTempat ?? 'Tempat usaha');
-    final penyewa = booking.namaTenant ?? 'Penyewa';
+        ? (booking.namaTempat ?? 'Tempat'.tr)
+        : (booking.namaTempat ?? 'Tempat usaha'.tr);
+    final penyewa = booking.namaTenant ?? 'Penyewa'.tr;
 
     return InkWell(
       onTap: () => context.push('/place-detail?id=${booking.placeId}'),
@@ -337,7 +338,7 @@ class _RiwayatCard extends StatelessWidget {
                       const SizedBox(height: 3),
                       if (isHost)
                         Text(
-                          'Penyewa: $penyewa',
+                          'Penyewa: $penyewa'.tr,
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
@@ -374,7 +375,7 @@ class _RiwayatCard extends StatelessWidget {
                 Expanded(
                   child: Text(
                     '${formatDateString(booking.tanggalMulai)} – '
-                    '${formatDateString(booking.tanggalSelesai)}',
+                    '${formatDateString(booking.tanggalSelesai)}'.tr,
                     style: const TextStyle(
                       fontSize: 12,
                       height: 1.4,
@@ -403,7 +404,7 @@ class _RiwayatCard extends StatelessWidget {
                       if (booking.adminFee > 0)
                         Text(
                           'Termasuk biaya admin '
-                          '${formatRupiah(booking.adminFee)}',
+                          '${formatRupiah(booking.adminFee)}'.tr,
                           style: const TextStyle(
                             fontSize: 11,
                             color: AppColors.secondaryText,
@@ -414,7 +415,7 @@ class _RiwayatCard extends StatelessWidget {
                         Text(
                           'Biaya admin platform '
                           '${formatRupiah(booking.komisiPlatform)} '
-                          'dipotong dari total pembayaran',
+                          'dipotong dari total pembayaran'.tr,
                           style: const TextStyle(
                             fontSize: 11,
                             color: AppColors.secondaryText,
@@ -422,7 +423,7 @@ class _RiwayatCard extends StatelessWidget {
                         ),
                         Text(
                           'Pendapatan pemilik '
-                          '${formatRupiah(booking.pendapatanHost)}',
+                          '${formatRupiah(booking.pendapatanHost)}'.tr,
                           style: const TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -446,7 +447,7 @@ class _RiwayatCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                     ),
                     icon: const Icon(Icons.qr_code_2, size: 16),
-                    label: const Text('E-Pass'),
+                    label: Text('E-Pass'.tr),
                   ),
               ],
             ),

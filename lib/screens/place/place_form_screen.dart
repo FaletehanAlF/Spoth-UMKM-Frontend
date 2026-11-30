@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import '../../core/localization/app_strings.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -50,7 +51,7 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
 
   Future<void> _simpan() async {
     if (!(_formKey.currentState?.validate() ?? false)) {
-      _pesan('Lengkapi data yang ditandai merah.');
+      _pesan('Lengkapi data yang ditandai merah.'.tr);
       return;
     }
 
@@ -74,8 +75,8 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
               padding: const EdgeInsets.fromLTRB(20, 16, 20, 4),
               child: Row(
                 children: [
-                  const Text(
-                    'Tambah foto',
+                  Text(
+                    'Tambah foto'.tr,
                     style: TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -98,7 +99,7 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
                 Icons.photo_library_outlined,
                 color: AppColors.primaryDeep,
               ),
-              title: const Text('Galeri'),
+              title: Text('Galeri'.tr),
               onTap: () => Navigator.of(sheetContext).pop(ImageSource.gallery),
             ),
             ListTile(
@@ -106,7 +107,7 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
                 Icons.photo_camera_outlined,
                 color: AppColors.primaryDeep,
               ),
-              title: const Text('Kamera'),
+              title: Text('Kamera'.tr),
               onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
             ),
             const SizedBox(height: 8),
@@ -123,7 +124,7 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
 
   Widget _formFields({required bool duaKolom}) {
     final foto = FormSection(
-      title: 'Foto Tempat',
+      title: 'Foto Tempat'.tr,
       child: PhotoFields(
         photos: _form.photos,
         maxPhotos: PlaceFormController.maxPhotos,
@@ -133,7 +134,7 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
     );
 
     final info = FormSection(
-      title: 'Informasi Tempat',
+      title: 'Informasi Tempat'.tr,
       child: InfoFields(
         namaController: _form.namaController,
         alamatController: _form.alamatController,
@@ -152,7 +153,7 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
     );
 
     final harga = FormSection(
-      title: 'Harga Sewa',
+      title: 'Harga Sewa'.tr,
       child: PriceDurationFields(
         paketMingguan: _form.paketMingguan,
         paketBulanan: _form.paketBulanan,
@@ -165,18 +166,18 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
     );
 
     final lokasi = FormSection(
-      title: 'Lokasi',
+      title: 'Lokasi'.tr,
       child: LokasiFields(
         latitude: _form.latitude,
         longitude: _form.longitude,
         membacaLokasi: _form.membacaLokasi,
         onGunakanLokasiSaatIni: () async {
           final pesan = await _form.gunakanLokasiSaatIni();
-          _pesan(pesan ?? 'Lokasi saat ini ditambahkan.');
+          _pesan(pesan ?? 'Lokasi saat ini ditambahkan.'.tr);
         },
         onCariKoordinatDariAlamat: () async {
           final pesan = await _form.cariKoordinatDariAlamat();
-          _pesan(pesan ?? 'Koordinat dari alamat ditambahkan.');
+          _pesan(pesan ?? 'Koordinat dari alamat ditambahkan.'.tr);
         },
         onHapusLokasi: _form.hapusLokasi,
         onKoordinatDipilih: _form.setKoordinat,
@@ -231,16 +232,16 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
         activeTab: MainTab.kelolaTempat,
         child: Scaffold(
           backgroundColor: AppColors.canvas,
-          appBar: const SpothAppBar(title: Text('Kelola')),
-          body: const Center(
+          appBar: SpothAppBar(title: Text('Kelola'.tr)),
+          body: Center(
             child: Padding(
               padding: EdgeInsets.all(20),
               child: EmptyState(
                 icon: Icons.lock_outline,
-                title: 'Khusus pemilik tempat',
+                title: 'Khusus pemilik tempat'.tr,
                 message:
                     'Fitur tambah dan ubah tempat khusus akun dengan role '
-                    'Pemilik.',
+                    'Pemilik.'.tr,
               ),
             ),
           ),
@@ -256,7 +257,7 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
           return Scaffold(
             backgroundColor: AppColors.canvas,
             appBar: SpothAppBar(
-              title: Text(_form.isEditing ? 'Ubah Tempat' : 'Tambah Tempat'),
+              title: Text(_form.isEditing ? 'Ubah Tempat'.tr : 'Tambah Tempat'.tr),
             ),
             body: _form.loading
                 ? const Padding(
@@ -270,8 +271,8 @@ class _PlaceFormScreenState extends ConsumerState<PlaceFormScreen> {
                       child: EmptyState(
                         icon: Icons.wifi_off,
                         title: _form.loadError!,
-                        message: 'Periksa koneksi lalu coba lagi.',
-                        actionLabel: 'Coba lagi',
+                        message: 'Periksa koneksi lalu coba lagi.'.tr,
+                        actionLabel: 'Coba lagi'.tr,
                         onAction: _form.init,
                       ),
                     ),
@@ -346,8 +347,8 @@ class _BarSimpan extends StatelessWidget {
                 onPressed: sedangMenyimpan ? null : onSimpan,
                 child: Text(
                   sedangMenyimpan
-                      ? 'Menyimpan...'
-                      : 'Simpan Tempat',
+                      ? 'Menyimpan...'.tr
+                      : 'Simpan Tempat'.tr,
                 ),
               ),
             ),

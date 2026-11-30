@@ -1,3 +1,4 @@
+import '../../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -44,9 +45,9 @@ class BookingScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(20),
               child: EmptyState(
                 icon: Icons.wifi_off,
-                title: 'Gagal memuat pemesanan',
-                message: 'Periksa koneksi internet Anda lalu coba lagi.',
-                actionLabel: 'Coba Lagi',
+                title: 'Gagal memuat pemesanan'.tr,
+                message: 'Periksa koneksi internet Anda lalu coba lagi.'.tr,
+                actionLabel: 'Coba Lagi'.tr,
                 onAction: () => ref.read(bookingsProvider.notifier).refresh(),
               ),
             ),
@@ -82,8 +83,8 @@ class BookingScreen extends ConsumerWidget {
                                 ),
                               ),
                               const SizedBox(height: 16),
-                              const Text(
-                                'Belum ada penyewaan',
+                              Text(
+                                'Belum ada penyewaan'.tr,
                                 textAlign: TextAlign.center,
                                 style: TextStyle(
                                   fontSize: 16,
@@ -94,8 +95,8 @@ class BookingScreen extends ConsumerWidget {
                               const SizedBox(height: 6),
                               Text(
                                 isHost
-                                    ? 'Penyewaan untuk tempat Anda akan tampil di sini.'
-                                    : 'Pilih tempat di Beranda lalu tekan "Sewa Tempat Ini".',
+                                    ? 'Penyewaan untuk tempat Anda akan tampil di sini.'.tr
+                                    : 'Pilih tempat di Beranda lalu tekan "Sewa Tempat Ini".'.tr,
                                 textAlign: TextAlign.center,
                                 style: const TextStyle(
                                   fontSize: 13,
@@ -160,8 +161,8 @@ class _BookingCard extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final pihakLain = isHost
-        ? (booking.namaTenant ?? 'Penyewa')
-        : (booking.namaTempat ?? 'Tempat');
+        ? (booking.namaTenant ?? 'Penyewa'.tr)
+        : (booking.namaTempat ?? 'Tempat'.tr);
     final belumBayar = !isHost && booking.status == 'MENUNGGU_PEMBAYARAN';
 
     return InkWell(
@@ -277,7 +278,7 @@ class _CatatanBelumBayar extends StatelessWidget {
         color: AppColors.lightOrange,
         borderRadius: BorderRadius.circular(12),
       ),
-      child: const Row(
+      child: Row(
         children: [
           Icon(
             Icons.payment_outlined,
@@ -287,7 +288,7 @@ class _CatatanBelumBayar extends StatelessWidget {
           SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Belum membayar. Ketuk kartu ini untuk membuka halaman pembayaran.',
+              'Belum membayar. Ketuk kartu ini untuk membuka halaman pembayaran.'.tr,
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.4,
@@ -309,14 +310,14 @@ class _StatusLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (label, latar, teks) = switch (status) {
-      'LUNAS' => ('Disewa', AppColors.sageTint, AppColors.sage),
+      'LUNAS' => ('Disewa'.tr, AppColors.sageTint, AppColors.sage),
       'MENUNGGU_PEMBAYARAN' => (
-        'Menunggu Bayar',
+        'Menunggu Bayar'.tr,
         AppColors.lightOrange,
         AppColors.primaryDeep,
       ),
       'DIBATALKAN' => (
-        'Dibatalkan',
+        'Dibatalkan'.tr,
         AppColors.surfaceMuted,
         AppColors.secondaryText,
       ),
@@ -346,11 +347,11 @@ class _TautanDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Row(
+    return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          'Lihat Detail',
+          'Lihat Detail'.tr,
           style: TextStyle(
             fontSize: 12.5,
             fontWeight: FontWeight.w700,

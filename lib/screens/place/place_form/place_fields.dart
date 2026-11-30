@@ -1,3 +1,4 @@
+import '../../../core/localization/app_strings.dart';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -45,8 +46,8 @@ class LokasiFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Alamat lengkap diisi di atas. Koordinat dipakai untuk peta.',
+        Text(
+          'Alamat lengkap diisi di atas. Koordinat dipakai untuk peta.'.tr,
           style: TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.secondaryText),
         ),
         const SizedBox(height: 14),
@@ -65,7 +66,7 @@ class LokasiFields extends StatelessWidget {
           child: FilledButton.icon(
             onPressed: aktif ? onGunakanLokasiSaatIni : null,
             icon: const Icon(Icons.my_location, size: 18),
-            label: Text(membacaLokasi ? 'Mengambil lokasi...' : 'Gunakan lokasi saat ini'),
+            label: Text(membacaLokasi ? 'Mengambil lokasi...'.tr : 'Gunakan lokasi saat ini'.tr),
             style: FilledButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -78,7 +79,7 @@ class LokasiFields extends StatelessWidget {
           child: OutlinedButton.icon(
             onPressed: aktif ? onCariKoordinatDariAlamat : null,
             icon: const Icon(Icons.search, size: 18),
-            label: const Text('Cari koordinat dari alamat'),
+            label: Text('Cari koordinat dari alamat'.tr),
             style: OutlinedButton.styleFrom(
               padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -107,14 +108,14 @@ class LokasiFields extends StatelessWidget {
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: enabled ? onHapusLokasi : null,
-                  child: const Text('Hapus'),
+                  child: Text('Hapus'.tr),
                 ),
               ],
             ),
           ),
         ] else
-          const Text(
-            'Lokasi peta opsional. Isi alamat lengkap tetap wajib.',
+          Text(
+            'Lokasi peta opsional. Isi alamat lengkap tetap wajib.'.tr,
             style: TextStyle(fontSize: 12.5, height: 1.4, color: AppColors.secondaryText),
           ),
       ],
@@ -145,14 +146,14 @@ class _PetaPilih extends StatelessWidget {
           center: target,
           punyaLokasi: punyaLokasi,
           markerId: 'lokasi-tempat',
-          title: 'Lokasi',
+          title: 'Lokasi'.tr,
           interactive: enabled,
           height: 160,
           onTap: enabled ? onTap : null,
         ),
         const SizedBox(height: 8),
-        const Text(
-          'Tap peta untuk memilih lokasi. Koordinat & alamat diisi otomatis.',
+        Text(
+          'Tap peta untuk memilih lokasi. Koordinat & alamat diisi otomatis.'.tr,
           style: TextStyle(fontSize: 12, height: 1.4, color: AppColors.secondaryText),
         ),
       ],
@@ -236,11 +237,11 @@ class InfoFields extends StatelessWidget {
     return TextFormField(
       controller: namaController,
       textCapitalization: TextCapitalization.words,
-      decoration: const InputDecoration(labelText: 'Nama Tempat'),
+      decoration: InputDecoration(labelText: 'Nama Tempat'.tr),
       validator: (value) {
         final teks = value?.trim() ?? '';
-        if (teks.isEmpty) return 'Nama tempat wajib diisi';
-        if (teks.length < 5) return 'Nama tempat minimal 5 karakter';
+        if (teks.isEmpty) return 'Nama tempat wajib diisi'.tr;
+        if (teks.length < 5) return 'Nama tempat minimal 5 karakter'.tr;
         return null;
       },
     );
@@ -250,8 +251,8 @@ class InfoFields extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const Text(
-          'Kategori',
+        Text(
+          'Kategori'.tr,
           style: TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w600,
@@ -275,14 +276,14 @@ class InfoFields extends StatelessWidget {
             TextFormField(
               controller: kategoriLainController,
               textCapitalization: TextCapitalization.words,
-              decoration: const InputDecoration(
-                labelText: 'Nama Kategori Baru',
+              decoration: InputDecoration(
+                labelText: 'Nama Kategori Baru'.tr,
               ),
               enabled: enabled,
               validator: (value) {
                 final teks = value?.trim() ?? '';
-                if (teks.isEmpty) return 'Nama kategori lain wajib diisi';
-                if (teks.length < 5) return 'Nama kategori minimal 5 karakter';
+                if (teks.isEmpty) return 'Nama kategori lain wajib diisi'.tr;
+                if (teks.length < 5) return 'Nama kategori minimal 5 karakter'.tr;
                 return null;
               },
             ),
@@ -296,11 +297,11 @@ class InfoFields extends StatelessWidget {
     return TextFormField(
       controller: deskripsiController,
       maxLines: 3,
-      decoration: const InputDecoration(labelText: 'Deskripsi'),
+      decoration: InputDecoration(labelText: 'Deskripsi'.tr),
       validator: (value) {
         final teks = value?.trim() ?? '';
-        if (teks.isEmpty) return 'Deskripsi wajib diisi';
-        if (teks.length < 30) return 'Deskripsi minimal 30 karakter';
+        if (teks.isEmpty) return 'Deskripsi wajib diisi'.tr;
+        if (teks.length < 30) return 'Deskripsi minimal 30 karakter'.tr;
         return null;
       },
     );
@@ -309,7 +310,7 @@ class InfoFields extends StatelessWidget {
   Widget _fieldKecamatan() {
     return DropdownButtonFormField<String>(
       initialValue: kecamatan,
-      decoration: const InputDecoration(labelText: 'Kecamatan'),
+      decoration: InputDecoration(labelText: 'Kecamatan'.tr),
       items: [
         for (final item in PlaceDistricts.depok)
           DropdownMenuItem(value: item, child: Text(item)),
@@ -325,11 +326,11 @@ class InfoFields extends StatelessWidget {
   Widget _fieldAlamat() {
     return TextFormField(
       controller: alamatController,
-      decoration: const InputDecoration(labelText: 'Alamat'),
+      decoration: InputDecoration(labelText: 'Alamat'.tr),
       validator: (value) {
         final teks = value?.trim() ?? '';
-        if (teks.isEmpty) return 'Alamat wajib diisi';
-        if (teks.length < 10) return 'Alamat minimal 10 karakter';
+        if (teks.isEmpty) return 'Alamat wajib diisi'.tr;
+        if (teks.length < 10) return 'Alamat minimal 10 karakter'.tr;
         return null;
       },
     );
@@ -423,13 +424,13 @@ class _PickerError extends StatelessWidget {
         children: [
           const Icon(Icons.wifi_off, size: 18, color: AppColors.primaryDeep),
           const SizedBox(width: 8),
-          const Expanded(
+          Expanded(
             child: Text(
-              'Gagal memuat kategori.',
+              'Gagal memuat kategori.'.tr,
               style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
             ),
           ),
-          TextButton(onPressed: onRetry, child: const Text('Coba lagi')),
+          TextButton(onPressed: onRetry, child: Text('Coba lagi'.tr)),
         ],
       ),
     );
@@ -585,8 +586,8 @@ class _MiniBadge extends StatelessWidget {
         color: AppColors.primaryDeep,
         borderRadius: BorderRadius.circular(6),
       ),
-      child: const Text(
-        'BARU',
+      child: Text(
+        'BARU'.tr,
         style: TextStyle(
           fontSize: 10,
           fontWeight: FontWeight.w700,
@@ -623,8 +624,8 @@ class PriceDurationFields extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _BlokPaket(
-          judul: 'Mingguan',
-          labelHarga: 'Harga per minggu',
+          judul: 'Mingguan'.tr,
+          labelHarga: 'Harga per minggu'.tr,
           aktif: paketMingguan,
           onAktifChanged: enabled ? onPaketMingguanChanged : null,
           controller: hargaMingguanController,
@@ -632,8 +633,8 @@ class PriceDurationFields extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         _BlokPaket(
-          judul: 'Bulanan',
-          labelHarga: 'Harga per bulan',
+          judul: 'Bulanan'.tr,
+          labelHarga: 'Harga per bulan'.tr,
           aktif: paketBulanan,
           onAktifChanged: enabled ? onPaketBulananChanged : null,
           controller: hargaBulananController,
@@ -718,13 +719,13 @@ class _BlokPaket extends StatelessWidget {
                 if (!aktif) return null;
 
                 final teks = (value ?? '').trim();
-                if (teks.isEmpty) return 'Harga wajib diisi';
+                if (teks.isEmpty) return 'Harga wajib diisi'.tr;
 
                 final angka = double.tryParse(
                   teks.replaceAll('.', '').replaceAll(',', '.'),
                 );
                 if (angka == null || angka <= 0) {
-                  return 'Harga harus berupa angka';
+                  return 'Harga harus berupa angka'.tr;
                 }
                 return null;
               },

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/localization/app_strings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../models/user_model.dart';
 import '../../providers/auth_provider.dart';
@@ -15,6 +16,7 @@ class HomeScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authNotifierProvider).user;
     final role = user?.role;
+    final t = AppStrings.of(context);
 
     if (role == UserModel.roleHost) {
       return const DashboardScreen();
@@ -38,21 +40,20 @@ class HomeScreen extends ConsumerWidget {
                 color: AppColors.primaryDeep,
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Role akun tidak dikenali',
+              Text(
+                t.homeRoleInvalid,
                 textAlign: TextAlign.center,
-                style: TextStyle(
+                style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   color: AppColors.darkText,
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
-                'Akun Anda tidak memiliki peran yang valid. '
-                'Silakan keluar dan hubungi administrator.',
+              Text(
+                t.homeRoleInvalidMessage,
                 textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: AppColors.secondaryText),
+                style: const TextStyle(fontSize: 14, color: AppColors.secondaryText),
               ),
               const SizedBox(height: 24),
               ElevatedButton(
@@ -62,7 +63,7 @@ class HomeScreen extends ConsumerWidget {
                     context.go('/login');
                   }
                 },
-                child: const Text('Keluar'),
+                child: Text(t.profileLogout),
               ),
             ],
           ),

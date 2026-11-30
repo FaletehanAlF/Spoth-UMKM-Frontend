@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../config/app_config.dart';
+import '../localization/app_strings.dart';
 
 final apiServiceProvider = Provider<ApiService>((ref) {
   final service = ApiService();
@@ -63,7 +64,7 @@ class ApiService {
     } catch (error) {
       throw ApiException(
         statusCode: 0,
-        message: 'Terjadi kesalahan jaringan: $error',
+        message: '${'Terjadi kesalahan jaringan: '.tr}$error',
       );
     }
   }
@@ -121,7 +122,7 @@ class ApiService {
         message:
             (body['message'] as String?) ??
             error.message ??
-            'Terjadi kesalahan pada server',
+            'Terjadi kesalahan pada server'.tr,
         errors: body['errors'] as List<dynamic>?,
       );
     }
@@ -135,16 +136,18 @@ class ApiService {
         error.type == DioExceptionType.sendTimeout ||
         error.type == DioExceptionType.receiveTimeout ||
         error.type == DioExceptionType.transformTimeout) {
-      return const ApiException(
+      return ApiException(
         statusCode: 408,
         message:
-            'Permintaan melebihi batas waktu. Periksa koneksi internet Anda.',
+            'Permintaan melebihi batas waktu. Periksa koneksi internet Anda.'
+                .tr,
       );
     }
 
-    return const ApiException(
+    return ApiException(
       statusCode: 0,
-      message: 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.',
+      message: 'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.'
+          .tr,
     );
   }
 

@@ -1,4 +1,5 @@
-﻿import 'dart:async';
+﻿import '../../core/localization/app_strings.dart';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -96,7 +97,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       });
     } catch (_) {
       if (mounted) {
-        setState(() => _loadError = 'Gagal memuat data tempat');
+        setState(() => _loadError = 'Gagal memuat data tempat'.tr);
       }
     } finally {
       if (mounted) setState(() => _loadingPlace = false);
@@ -150,14 +151,14 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
   String _tanggalText(DateTime tanggal) {
     final bulan = tanggal.month.toString().padLeft(2, '0');
     final hari = tanggal.day.toString().padLeft(2, '0');
-    return '${tanggal.year}-$bulan-$hari';
+    return '${tanggal.year}-$bulan-$hari'.tr;
   }
 
   /// Format tanggal untuk diketik penyewa, contoh "26/11/2026".
   String _formatTanggalInput(DateTime tanggal) {
     final bulan = tanggal.month.toString().padLeft(2, '0');
     final hari = tanggal.day.toString().padLeft(2, '0');
-    return '$hari/$bulan/${tanggal.year}';
+    return '$hari/$bulan/${tanggal.year}'.tr;
   }
 
   /// Membaca tanggal yang diketik (format dd/MM/yyyy).
@@ -209,16 +210,16 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
 
   String? _validasiTanggalMulai(String? nilai) {
     final teks = nilai?.trim() ?? '';
-    if (teks.isEmpty) return 'Tanggal mulai wajib diisi';
+    if (teks.isEmpty) return 'Tanggal mulai wajib diisi'.tr;
 
     final tanggal = _bacaTanggalInput(teks);
-    if (tanggal == null) return 'Gunakan format 26/11/2026';
+    if (tanggal == null) return 'Gunakan format 26/11/2026'.tr;
 
     if (tanggal.isBefore(_tanggalPertama)) {
-      return 'Tanggal mulai tidak boleh sebelum hari ini';
+      return 'Tanggal mulai tidak boleh sebelum hari ini'.tr;
     }
     if (tanggal.isAfter(_tanggalTerakhir)) {
-      return 'Tanggal mulai maksimal 1 tahun ke depan';
+      return 'Tanggal mulai maksimal 1 tahun ke depan'.tr;
     }
     return null;
   }
@@ -277,7 +278,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       return null;
     }
 
-    return '${_tanggalText(mulai)}|$_tipeDurasi|$_jumlahDurasi';
+    return '${_tanggalText(mulai)}|$_tipeDurasi|$_jumlahDurasi'.tr;
   }
 
   PlaceAvailabilityModel? get _availabilitySaatIni =>
@@ -380,7 +381,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       setState(() {
         _availability = null;
         _availabilityKey = null;
-        _availabilityError = 'Gagal memeriksa ketersediaan jadwal.';
+        _availabilityError = 'Gagal memeriksa ketersediaan jadwal.'.tr;
         _checkingAvailability = false;
       });
       return null;
@@ -444,7 +445,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       if (!mounted || permintaan != _previewRequest) {
         return;
       }
-      _showSnack('Gagal menghitung pratinjau biaya.');
+      _showSnack('Gagal menghitung pratinjau biaya.'.tr);
     } finally {
       if (mounted && permintaan == _previewRequest) {
         setState(() => _checkingPreview = false);
@@ -484,7 +485,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       if (ketersediaan == null) {
         _showSnack(
           _availabilityError ??
-              'Gagal memeriksa ketersediaan jadwal. Coba lagi.',
+              'Gagal memeriksa ketersediaan jadwal. Coba lagi.'.tr,
         );
         return;
       }
@@ -492,7 +493,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       if (!ketersediaan.tersedia) {
         _showSnack(
           'Tanggal yang dipilih tidak tersedia. Pilih tanggal atau lama sewa '
-          'lain.',
+          'lain.'.tr,
         );
         return;
       }
@@ -530,7 +531,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       _showSnack(error.message);
     } catch (_) {
       _showSnack(
-        'Gagal membuat pemesanan. Jadwal mungkin sudah dipesan - coba cek lagi.',
+        'Gagal membuat pemesanan. Jadwal mungkin sudah dipesan - coba cek lagi.'.tr,
       );
     } finally {
       if (mounted) setState(() => _submitting = false);
@@ -545,7 +546,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SectionHeader(title: 'Lama Sewa'),
+        _SectionHeader(title: 'Lama Sewa'.tr),
         const SizedBox(height: 12),
         _PemilihPaket(
           paket: _place?.paket ?? const [],
@@ -568,7 +569,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
               child: Column(
                 children: [
                   Text(
-                    '$_jumlahDurasi $_satuanDurasi',
+                    '$_jumlahDurasi $_satuanDurasi'.tr,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 16,
@@ -578,7 +579,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    'Maksimal $_batasPaket $_satuanDurasi',
+                    'Maksimal $_batasPaket $_satuanDurasi'.tr,
                     textAlign: TextAlign.center,
                     style: const TextStyle(
                       fontSize: 11,
@@ -608,22 +609,22 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SectionHeader(title: 'Periode Sewa'),
+        _SectionHeader(title: 'Periode Sewa'.tr),
         const SizedBox(height: 12),
         TextFormField(
           controller: _tanggalController,
           keyboardType: TextInputType.datetime,
           decoration:
               _inputDecoration(
-                'Tanggal Mulai',
-                'Contoh: 26/11/2026',
+                'Tanggal Mulai'.tr,
+                'Contoh: 26/11/2026'.tr,
               ).copyWith(
                 prefixIcon: IconButton(
                   icon: const Icon(
                     Icons.calendar_today_outlined,
                     color: AppColors.secondaryText,
                   ),
-                  tooltip: 'Pilih dari kalender',
+                  tooltip: 'Pilih dari kalender'.tr,
                   onPressed: _pickTanggal,
                 ),
               ),
@@ -631,14 +632,14 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
           validator: _validasiTanggalMulai,
         ),
         const SizedBox(height: 20),
-        const _SectionHeader(title: 'Waktu Sewa'),
+        _SectionHeader(title: 'Waktu Sewa'.tr),
         const SizedBox(height: 12),
         TextFormField(
-          key: ValueKey('tanggal-selesai-$teksSelesai'),
+          key: ValueKey('tanggal-selesai-$teksSelesai'.tr),
           initialValue: teksSelesai,
           readOnly: true,
           canRequestFocus: false,
-          decoration: _inputDecoration('Tanggal Selesai', 'Terisi otomatis')
+          decoration: _inputDecoration('Tanggal Selesai'.tr, 'Terisi otomatis'.tr)
               .copyWith(filled: true, fillColor: AppColors.lightOrange),
         ),
         if (_availabilitySelectionKey != null) ...[
@@ -658,16 +659,16 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const _SectionHeader(title: 'Detail Usaha'),
+        _SectionHeader(title: 'Detail Usaha'.tr),
         const SizedBox(height: 12),
         TextFormField(
           controller: _jenisUsahaController,
           textCapitalization: TextCapitalization.words,
-          decoration: _inputDecoration('Jenis Usaha', 'Contoh: Warung Makan'),
+          decoration: _inputDecoration('Jenis Usaha'.tr, 'Contoh: Warung Makan'.tr),
           validator: (value) {
             final text = value?.trim() ?? '';
-            if (text.isEmpty) return 'Jenis usaha wajib diisi';
-            if (text.length < 3) return 'Jenis usaha minimal 3 karakter';
+            if (text.isEmpty) return 'Jenis usaha wajib diisi'.tr;
+            if (text.length < 3) return 'Jenis usaha minimal 3 karakter'.tr;
             return null;
           },
         ),
@@ -691,13 +692,13 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
                   )
                 : const Icon(Icons.calculate_outlined),
             label: Text(
-              _checkingPreview ? 'Menghitung...' : 'Cek Pratinjau Biaya',
+              _checkingPreview ? 'Menghitung...'.tr : 'Cek Pratinjau Biaya'.tr,
             ),
           ),
         ),
         const SizedBox(height: 12),
         PrimaryButton(
-          label: _tidakTersedia ? 'Tanggal Tidak Tersedia' : 'Buat Pemesanan',
+          label: _tidakTersedia ? 'Tanggal Tidak Tersedia'.tr : 'Buat Pemesanan'.tr,
           isLoading: _submitting,
           height: 52,
           borderRadius: 14,
@@ -718,7 +719,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
 
     final page = Scaffold(
       backgroundColor: AppColors.canvas,
-      appBar: const SpothAppBar(title: Text('Form Penyewaan')),
+      appBar: SpothAppBar(title: Text('Form Penyewaan'.tr)),
       body: !bolehMemesan
           ? Center(
               child: SingleChildScrollView(
@@ -726,12 +727,12 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
                 child: EmptyState(
                   icon: Icons.lock_outline,
                   title: adalahPemilik
-                      ? 'Ini tempat Anda sendiri'
-                      : 'Hanya penyewa yang dapat memesan',
+                      ? 'Ini tempat Anda sendiri'.tr
+                      : 'Hanya penyewa yang dapat memesan'.tr,
                   message: adalahPemilik
-                      ? 'Anda tidak bisa menyewa tempat milik Anda sendiri.'
+                      ? 'Anda tidak bisa menyewa tempat milik Anda sendiri.'.tr
                       : 'Fitur penyewaan tempat khusus untuk akun dengan role '
-                          'Penyewa.',
+                          'Penyewa.'.tr,
                 ),
               ),
             )
@@ -745,8 +746,8 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
               child: EmptyState(
                 icon: Icons.wifi_off,
                 title: _loadError!,
-                message: 'Periksa koneksi internet Anda lalu coba lagi.',
-                actionLabel: 'Coba Lagi',
+                message: 'Periksa koneksi internet Anda lalu coba lagi.'.tr,
+                actionLabel: 'Coba Lagi'.tr,
                 onAction: _loadPlace,
               ),
             )
@@ -846,11 +847,11 @@ class _AvailabilityInfo extends StatelessWidget {
   String _alasanKonflik(BookedRange konflik) {
     switch (konflik.status) {
       case 'MENUNGGU_PEMBAYARAN':
-        return 'Sudah dipesan dan menunggu pembayaran';
+        return 'Sudah dipesan dan menunggu pembayaran'.tr;
       case 'LUNAS':
-        return 'Sudah dipesan dan lunas';
+        return 'Sudah dipesan dan lunas'.tr;
       default:
-        return 'Jadwal sudah dipesan';
+        return 'Jadwal sudah dipesan'.tr;
     }
   }
 
@@ -867,7 +868,7 @@ class _AvailabilityInfo extends StatelessWidget {
           borderRadius: BorderRadius.circular(12),
           border: Border.all(color: AppColors.softBorder),
         ),
-        child: const Row(
+        child: Row(
           children: [
             SizedBox(
               width: 16,
@@ -877,7 +878,7 @@ class _AvailabilityInfo extends StatelessWidget {
             SizedBox(width: 10),
             Expanded(
               child: Text(
-                'Memeriksa ketersediaan tanggal...',
+                'Memeriksa ketersediaan tanggal...'.tr,
                 style: TextStyle(
                   fontSize: 12.5,
                   color: AppColors.secondaryText,
@@ -913,7 +914,7 @@ class _AvailabilityInfo extends StatelessWidget {
                 ),
               ),
             ),
-            TextButton(onPressed: onRetry, child: const Text('Coba Lagi')),
+            TextButton(onPressed: onRetry, child: Text('Coba Lagi'.tr)),
           ],
         ),
       );
@@ -952,7 +953,7 @@ class _AvailabilityInfo extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  tersedia ? 'Tanggal tersedia' : 'Tanggal tidak tersedia',
+                  tersedia ? 'Tanggal tersedia'.tr : 'Tanggal tidak tersedia'.tr,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -965,7 +966,7 @@ class _AvailabilityInfo extends StatelessWidget {
           const SizedBox(height: 5),
           Text(
             '${formatDateString(hasil.tanggalMulai)} - '
-            '${formatDateString(hasil.tanggalSelesai)}',
+            '${formatDateString(hasil.tanggalSelesai)}'.tr,
             style: const TextStyle(
               fontSize: 12,
               height: 1.4,
@@ -1002,8 +1003,8 @@ class _AvailabilityInfo extends StatelessWidget {
                 ),
               ),
             const SizedBox(height: 3),
-            const Text(
-              'Pilih tanggal atau lama sewa lain untuk melanjutkan.',
+            Text(
+              'Pilih tanggal atau lama sewa lain untuk melanjutkan.'.tr,
               style: TextStyle(
                 fontSize: 11.5,
                 height: 1.4,
@@ -1061,8 +1062,8 @@ class _PemilihPaket extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
-          'Paket sewa',
+        Text(
+          'Paket sewa'.tr,
           style: TextStyle(
             fontSize: 13,
             fontWeight: FontWeight.w600,
@@ -1183,7 +1184,7 @@ class _TempatCard extends StatelessWidget {
                         border: Border.all(color: AppColors.softBorder),
                       ),
                       child: Text(
-                        '${place.foto.length} foto',
+                        '${place.foto.length} foto'.tr,
                         style: const TextStyle(
                           fontSize: 10.5,
                           fontWeight: FontWeight.w600,
@@ -1299,7 +1300,7 @@ class _TempatPhotoPlaceholder extends StatelessWidget {
     return Container(
       color: AppColors.lightOrange,
       alignment: Alignment.center,
-      child: const Column(
+      child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Icon(
@@ -1309,7 +1310,7 @@ class _TempatPhotoPlaceholder extends StatelessWidget {
           ),
           SizedBox(height: 6),
           Text(
-            'Foto tempat belum tersedia',
+            'Foto tempat belum tersedia'.tr,
             style: TextStyle(fontSize: 11.5, color: AppColors.secondaryText),
           ),
         ],
@@ -1354,7 +1355,7 @@ class _PreviewCard extends StatelessWidget {
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  preview.tersedia ? 'Jadwal tersedia' : 'Jadwal bentrok',
+                  preview.tersedia ? 'Jadwal tersedia'.tr : 'Jadwal bentrok'.tr,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -1367,30 +1368,30 @@ class _PreviewCard extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 12),
-          _Row(label: 'Tempat', value: preview.namaTempat),
+          _Row(label: 'Tempat'.tr, value: preview.namaTempat),
           _Row(
-            label: 'Tanggal',
+            label: 'Tanggal'.tr,
             value:
                 '${formatDateString(preview.tanggalMulai)} - '
-                '${formatDateString(preview.tanggalSelesai)}',
+                '${formatDateString(preview.tanggalSelesai)}'.tr,
           ),
           _Row(
-            label: 'Lama Sewa',
+            label: 'Lama Sewa'.tr,
             value: labelDurasi(preview.tipeDurasi, preview.jumlahDurasi),
           ),
           _Row(
-            label: 'Harga Sewa',
+            label: 'Harga Sewa'.tr,
             value:
                 '${formatRupiah(preview.hargaSatuan)} '
-                '/${labelSatuan(preview.tipeDurasi)}',
+                '/${labelSatuan(preview.tipeDurasi)}'.tr,
           ),
           const _Divider(),
           _Row(
-            label: 'Biaya Admin',
+            label: 'Biaya Admin'.tr,
             value: formatRupiah(preview.adminFee),
           ),
           _Row(
-            label: 'Total',
+            label: 'Total'.tr,
             value: formatRupiah(preview.totalHarga),
             bold: true,
           ),
@@ -1399,7 +1400,7 @@ class _PreviewCard extends StatelessWidget {
             Text(
               preview.jumlahKonflik > 0
                   ? 'Ada ${preview.jumlahKonflik} konflik jadwal pada rentang '
-                        'ini. Pilih tanggal atau lama sewa lain.'
+                        'ini. Pilih tanggal atau lama sewa lain.'.tr
                   : 'Jadwal pada rentang ini tidak tersedia. Pilih tanggal '
                         'atau lama sewa lain.',
               style: const TextStyle(

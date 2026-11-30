@@ -1,3 +1,4 @@
+import '../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,7 +20,7 @@ class RiwayatIconButton extends ConsumerWidget {
         backgroundColor: AppColors.primaryOrange,
         child: const Icon(Icons.history_rounded),
       ),
-      tooltip: 'Riwayat',
+      tooltip: 'Riwayat'.tr,
       onPressed: () async {
         await context.push('/riwayat');
         await ref.read(riwayatBadgeProvider.notifier).markAllSeen();

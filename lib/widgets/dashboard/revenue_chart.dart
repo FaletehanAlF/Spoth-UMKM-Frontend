@@ -1,3 +1,4 @@
+import '../../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 
 import '../../core/theme/app_colors.dart';
@@ -55,15 +56,15 @@ class _RevenueChartState extends State<RevenueChart> {
           child: terpilih == null
               ? Text(
                   tertinggi == 0
-                      ? 'Belum ada pendapatan pada periode ini'
-                      : 'Ketuk titik untuk melihat nilai bulan',
+                      ? 'Belum ada pendapatan pada periode ini'.tr
+                      : 'Ketuk titik untuk melihat nilai bulan'.tr,
                   style: const TextStyle(
                     fontSize: 12,
                     color: AppColors.secondaryText,
                   ),
                 )
               : Text(
-                  '${formatRupiahBulan(terpilih.bulan)} · ${formatRupiah(terpilih.pendapatan)}',
+                  '${formatRupiahBulan(terpilih.bulan)} · ${formatRupiah(terpilih.pendapatan)}'.tr,
                   style: const TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -248,8 +249,8 @@ class RevenueSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Statistik Pendapatan',
+          Text(
+            'Statistik Pendapatan'.tr,
             style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -259,8 +260,8 @@ class RevenueSection extends StatelessWidget {
           const SizedBox(height: 2),
           Text(
             terakhir == null
-                ? 'Belum ada data bulanan'
-                : 'Pendapatan bulan ${formatRupiahBulan(terakhir.bulan)}',
+                ? 'Belum ada data bulanan'.tr
+                : 'Pendapatan bulan ${formatRupiahBulan(terakhir.bulan)}'.tr,
             style: const TextStyle(
               fontSize: 12,
               color: AppColors.secondaryText,
@@ -292,12 +293,12 @@ class RevenueSection extends StatelessWidget {
           const Divider(height: 1, color: AppColors.softBorder),
           const SizedBox(height: AppSpacing.lg),
           _Baris(
-            label: 'Total dibayar tenant',
+            label: 'Total dibayar tenant'.tr,
             nilai: summary.totalPendapatan + summary.totalKomisi,
           ),
           const SizedBox(height: AppSpacing.sm),
           _Baris(
-            label: 'Biaya admin platform',
+            label: 'Biaya admin platform'.tr,
             nilai: summary.totalKomisi,
             warna: AppColors.secondaryText,
           ),
@@ -318,8 +319,8 @@ class _TrendBadge extends StatelessWidget {
     final selisih = sekarang.pendapatan - sebelumnya.pendapatan;
 
     if (selisih == 0) {
-      return const Text(
-        'Sama dengan bulan lalu',
+      return Text(
+        'Sama dengan bulan lalu'.tr,
         style: TextStyle(fontSize: 12, color: AppColors.secondaryText),
       );
     }
@@ -329,8 +330,8 @@ class _TrendBadge extends StatelessWidget {
         ? (selisih.abs() / sebelumnya.pendapatan * 100).round()
         : null;
     final teks = persen == null
-        ? (naik ? 'Naik bulan ini' : 'Turun bulan ini')
-        : '${naik ? 'Naik' : 'Turun'} $persen%';
+        ? (naik ? 'Naik bulan ini'.tr : 'Turun bulan ini'.tr)
+        : '${naik ? 'Naik' : 'Turun'} $persen%'.tr;
 
     return Row(
       mainAxisSize: MainAxisSize.min,

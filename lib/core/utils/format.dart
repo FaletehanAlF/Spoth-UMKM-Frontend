@@ -1,5 +1,7 @@
 import 'package:intl/intl.dart';
 
+import '../localization/app_strings.dart';
+
 String formatRupiah(num value) {
   final bilangan = value.round().toString();
   final berpemisah = bilangan.replaceAllMapped(
@@ -15,10 +17,10 @@ String formatRupiahSingkat(num value) {
     return '${_angkaSingkat(value / 1000000000)} M';
   }
   if (value >= 1000000) {
-    return '${_angkaSingkat(value / 1000000)} jt';
+    return '${_angkaSingkat(value / 1000000)} jt'.tr;
   }
   if (value >= 1000) {
-    return '${_angkaSingkat(value / 1000)} rb';
+    return '${_angkaSingkat(value / 1000)} rb'.tr;
   }
   return value.round().toString();
 }
@@ -51,7 +53,7 @@ String formatRupiahBulan(String bulan) {
     'Desember',
   ];
 
-  return '${nama[nomor - 1]} ${bagian[0]}';
+  return '${nama[nomor - 1].tr} ${bagian[0]}';
 }
 
 String? namaDepan(String? nama) {
@@ -79,13 +81,14 @@ int hariPerPaket(String tipeDurasi) {
 
 /// Label satuan paket, contoh "minggu" atau "bulan".
 String labelSatuan(String tipeDurasi) {
-  return tipeDurasi == 'BULANAN' ? 'bulan' : 'minggu';
+  final satuan = tipeDurasi == 'BULANAN' ? 'bulan' : 'minggu';
+  return satuan.tr;
 }
 
 /// Ringkasan durasi siap tampil, contoh "2 minggu (14 hari)".
 String labelDurasi(String tipeDurasi, int jumlahDurasi) {
   final hari = hariPerPaket(tipeDurasi) * jumlahDurasi;
-  return '$jumlahDurasi ${labelSatuan(tipeDurasi)} ($hari hari)';
+  return '$jumlahDurasi ${labelSatuan(tipeDurasi)} ($hari ${'hari'.tr})';
 }
 
 DateTime tanggalSelesaiSewa(
@@ -127,7 +130,7 @@ String formatWaktuChat(DateTime? tanggal) {
   final selisih = hariSekarang.difference(hariIni).inDays;
   final jam = DateFormat('HH:mm').format(tanggal);
 
-  if (selisih == 0) return 'Hari ini, $jam';
-  if (selisih == 1) return 'Kemarin, $jam';
+  if (selisih == 0) return '${'Hari ini'.tr}, $jam';
+  if (selisih == 1) return '${'Kemarin'.tr}, $jam';
   return '${DateFormat('dd MMM').format(tanggal)}, $jam';
 }

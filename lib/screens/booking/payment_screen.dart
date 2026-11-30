@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+﻿import '../../core/localization/app_strings.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -117,7 +118,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
     } catch (_) {
       if (!mounted) return;
       setState(() {
-        _error = 'Gagal memuat data pembayaran';
+        _error = 'Gagal memuat data pembayaran'.tr;
         _loading = false;
       });
     }
@@ -151,7 +152,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
     } catch (_) {
       if (!mounted) return;
       setState(() => _memproses = false);
-      _showSnack('Gagal membuat transaksi pembayaran. Coba lagi.');
+      _showSnack('Gagal membuat transaksi pembayaran. Coba lagi.'.tr);
     }
   }
 
@@ -171,14 +172,14 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
     final alamat = payment.redirectUrl;
     if (alamat == null || alamat.isEmpty) {
       if (mounted) setState(() => _memproses = false);
-      _showSnack('Link pembayaran belum tersedia. Coba lagi sebentar.');
+      _showSnack('Link pembayaran belum tersedia. Coba lagi sebentar.'.tr);
       return;
     }
 
     final uri = Uri.tryParse(alamat);
     if (uri == null) {
       if (mounted) setState(() => _memproses = false);
-      _showSnack('Link pembayaran tidak valid.');
+      _showSnack('Link pembayaran tidak valid.'.tr);
       return;
     }
 
@@ -190,7 +191,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
     }
     if (mounted) setState(() => _memproses = false);
     if (!terbuka && mounted) {
-      _showSnack('Halaman pembayaran tidak bisa dibuka. Periksa browser Anda.');
+      _showSnack('Halaman pembayaran tidak bisa dibuka. Periksa browser Anda.'.tr);
     }
   }
 
@@ -242,15 +243,15 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
       final terbayar = _booking?.status == 'LUNAS';
       _showSnack(
         terbayar
-            ? 'Pembayaran berhasil. E-Pass Anda sudah terbit.'
-            : 'Pembayaran belum masuk. Selesaikan dulu di halaman Midtrans.',
+            ? 'Pembayaran berhasil. E-Pass Anda sudah terbit.'.tr
+            : 'Pembayaran belum masuk. Selesaikan dulu di halaman Midtrans.'.tr,
       );
     } on ApiException catch (error) {
       if (!mounted) return;
       _showSnack(error.message);
     } catch (_) {
       if (!mounted) return;
-      _showSnack('Gagal memeriksa status pembayaran. Coba lagi.');
+      _showSnack('Gagal memeriksa status pembayaran. Coba lagi.'.tr);
     } finally {
       if (mounted) setState(() => _memeriksa = false);
     }
@@ -269,7 +270,7 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
   Widget build(BuildContext context) {
     final page = Scaffold(
       backgroundColor: AppColors.canvas,
-      appBar: const SpothAppBar(title: Text('Pembayaran')),
+      appBar: SpothAppBar(title: Text('Pembayaran'.tr)),
       body: _loading
           ? Align(
               alignment: Alignment.topCenter,
@@ -292,8 +293,8 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
                     child: EmptyState(
                       icon: Icons.wifi_off,
                       title: _error!,
-                      message: 'Periksa koneksi internet Anda lalu coba lagi.',
-                      actionLabel: 'Coba Lagi',
+                      message: 'Periksa koneksi internet Anda lalu coba lagi.'.tr,
+                      actionLabel: 'Coba Lagi'.tr,
                       onAction: _load,
                     ),
                   ),
@@ -310,23 +311,23 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
     final booking = _booking;
 
     if (booking == null) {
-      return const Center(
+      return Center(
         child: EmptyState(
           icon: Icons.error_outline,
-          title: 'Pemesanan tidak ditemukan',
-          message: 'Pemesanan yang dimaksud tidak tersedia.',
+          title: 'Pemesanan tidak ditemukan'.tr,
+          message: 'Pemesanan yang dimaksud tidak tersedia.'.tr,
         ),
       );
     }
 
     if (booking.status == 'DIBATALKAN') {
-      return const Center(
+      return Center(
         child: SingleChildScrollView(
           padding: EdgeInsets.all(20),
           child: EmptyState(
             icon: Icons.cancel_outlined,
-            title: 'Pemesanan sudah dibatalkan',
-            message: 'Pemesanan ini tidak dapat dibayar lagi.',
+            title: 'Pemesanan sudah dibatalkan'.tr,
+            message: 'Pemesanan ini tidak dapat dibayar lagi.'.tr,
           ),
         ),
       );
@@ -356,23 +357,23 @@ class _PaymentScreenState extends ConsumerState<PaymentScreen>
             Expanded(
               child: SingleChildScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(20, 16, 20, 20),
+                padding: EdgeInsets.fromLTRB(20, 16, 20, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _RingkasanCard(booking: booking),
                     const SizedBox(height: 16),
-                    const _SectionHeader(
+                    _SectionHeader(
                       icon: Icons.account_balance_wallet_outlined,
-                      title: 'Metode Pembayaran',
+                      title: 'Metode Pembayaran'.tr,
                     ),
                     const SizedBox(height: 12),
                     _KartuMidtrans(payment: _payment),
                     const SizedBox(height: 10),
-                    const _Catatan(
+                    _Catatan(
                       'Pembayaran diproses oleh Midtrans. Pilih QRIS, transfer '
                       'bank, e-wallet, atau kartu di halaman pembayaran. '
-                      'Setelah selesai, kembali ke aplikasi untuk memeriksa status.',
+                      'Setelah selesai, kembali ke aplikasi untuk memeriksa status.'.tr,
                     ),
                     if (_payment != null && _payment!.masihMenunggu) ...[
                       const SizedBox(height: 12),
@@ -432,12 +433,12 @@ class _KartuMidtrans extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 12),
-              const Expanded(
+              Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'Midtrans',
+                      'Midtrans'.tr,
                       style: TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w700,
@@ -446,7 +447,7 @@ class _KartuMidtrans extends StatelessWidget {
                     ),
                     SizedBox(height: 2),
                     Text(
-                      'QRIS, transfer bank, e-wallet, kartu',
+                      'QRIS, transfer bank, e-wallet, kartu'.tr,
                       maxLines: 2,
                       style: TextStyle(
                         fontSize: 11.5,
@@ -501,8 +502,8 @@ class _RingkasanTransaksi extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'Transaksi sudah dibuat',
+          Text(
+            'Transaksi sudah dibuat'.tr,
             style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w700,
@@ -511,7 +512,7 @@ class _RingkasanTransaksi extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Selesaikan pembayaran, lalu tekan "Cek Status" agar E-Pass terbit.',
+            'Selesaikan pembayaran, lalu tekan "Cek Status" agar E-Pass terbit.'.tr,
             style: const TextStyle(
               fontSize: 11.5,
               height: 1.45,
@@ -521,7 +522,7 @@ class _RingkasanTransaksi extends StatelessWidget {
           if (kedaluwarsa != null) ...[
             const SizedBox(height: 6),
             Text(
-              'Batas akhir: ${formatDateString(kedaluwarsa.toIso8601String())} ${_jam(kedaluwarsa)}',
+              'Batas akhir: ${formatDateString(kedaluwarsa.toIso8601String())} ${_jam(kedaluwarsa)}'.tr,
               style: const TextStyle(
                 fontSize: 11.5,
                 color: AppColors.secondaryText,
@@ -581,9 +582,9 @@ class _BilahAksi extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const Expanded(
+                  Expanded(
                     child: Text(
-                      'Total Bayar',
+                      'Total Bayar'.tr,
                       style: TextStyle(
                         fontSize: 12.5,
                         color: AppColors.secondaryText,
@@ -606,7 +607,7 @@ class _BilahAksi extends StatelessWidget {
               const SizedBox(height: 12),
               if (adaTransaksi) ...[
                 PrimaryButton(
-                  label: 'Buka Halaman Pembayaran',
+                  label: 'Buka Halaman Pembayaran'.tr,
                   isLoading: memproses,
                   height: 50,
                   borderRadius: 14,
@@ -622,18 +623,18 @@ class _BilahAksi extends StatelessWidget {
                           child: CircularProgressIndicator(strokeWidth: 2),
                         )
                       : const Icon(Icons.refresh, size: 18),
-                  label: const Text('Cek Status Pembayaran'),
+                  label: Text('Cek Status Pembayaran'.tr),
                 ),
                 TextButton(
                   onPressed: memproses ? null : onBuatUlang,
                   style: TextButton.styleFrom(
                     visualDensity: VisualDensity.compact,
                   ),
-                  child: const Text('Buat Ulang Pembayaran'),
+                  child: Text('Buat Ulang Pembayaran'.tr),
                 ),
               ] else
                 PrimaryButton(
-                  label: 'Bayar dengan Midtrans',
+                  label: 'Bayar dengan Midtrans'.tr,
                   isLoading: memproses,
                   height: 50,
                   borderRadius: 14,
@@ -696,13 +697,13 @@ class _RingkasanCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const _SectionHeader(
+          _SectionHeader(
             icon: Icons.receipt_long_outlined,
-            title: 'Ringkasan Pemesanan',
+            title: 'Ringkasan Pemesanan'.tr,
           ),
           const SizedBox(height: 14),
           Text(
-            booking.namaTempat ?? 'Tempat',
+            booking.namaTempat ?? 'Tempat'.tr,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(
@@ -721,17 +722,17 @@ class _RingkasanCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           _BarisInfo(
-            label: 'Tanggal',
+            label: 'Tanggal'.tr,
             nilai:
                 '${formatDateString(booking.tanggalMulai)} - '
-                '${formatDateString(booking.tanggalSelesai)}',
+                '${formatDateString(booking.tanggalSelesai)}'.tr,
           ),
           _BarisInfo(
-            label: 'Harga Sewa',
+            label: 'Harga Sewa'.tr,
             nilai: formatRupiah(booking.hargaSatuan),
           ),
           _BarisInfo(
-            label: 'Biaya Admin',
+            label: 'Biaya Admin'.tr,
             nilai: formatRupiah(booking.adminFee),
           ),
           const SizedBox(height: 10),
@@ -739,8 +740,8 @@ class _RingkasanCard extends StatelessWidget {
           const SizedBox(height: 10),
           Row(
             children: [
-              const Text(
-                'Total',
+              Text(
+                'Total'.tr,
                 style: TextStyle(
                   fontSize: 13.5,
                   fontWeight: FontWeight.w700,
@@ -857,8 +858,8 @@ class _SuksesPembayaran extends StatelessWidget {
         children: [
           const SuccessCheckAnimation(size: 72),
           const SizedBox(height: 12),
-          const Text(
-            'Pembayaran Berhasil',
+          Text(
+            'Pembayaran Berhasil'.tr,
             style: TextStyle(
               fontSize: 20,
               fontWeight: FontWeight.w800,
@@ -866,8 +867,8 @@ class _SuksesPembayaran extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 4),
-          const Text(
-            'Kode booking Anda',
+          Text(
+            'Kode booking Anda'.tr,
             style: TextStyle(fontSize: 12.5, color: AppColors.secondaryText),
           ),
           const SizedBox(height: 12),
@@ -894,14 +895,14 @@ class _SuksesPembayaran extends StatelessWidget {
                   const SizedBox(width: 8),
                   IconButton(
                     visualDensity: VisualDensity.compact,
-                    tooltip: 'Salin kode booking',
+                    tooltip: 'Salin kode booking'.tr,
                     icon: const Icon(Icons.copy_rounded, size: 18),
                     color: AppColors.primaryOrange,
                     onPressed: () async {
                       await Clipboard.setData(ClipboardData(text: kode));
                       if (!context.mounted) return;
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('Kode booking disalin')),
+                        SnackBar(content: Text('Kode booking disalin'.tr)),
                       );
                     },
                   ),
@@ -921,28 +922,28 @@ class _SuksesPembayaran extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const _SectionHeader(
+                _SectionHeader(
                   icon: Icons.receipt_long_outlined,
-                  title: 'Rincian',
+                  title: 'Rincian'.tr,
                 ),
                 const SizedBox(height: 14),
-                _BarisInfo(label: 'Tempat', nilai: booking.namaTempat ?? '-'),
+                _BarisInfo(label: 'Tempat'.tr, nilai: booking.namaTempat ?? '-'),
                 _BarisInfo(
-                  label: 'Periode',
+                  label: 'Periode'.tr,
                   nilai:
                       '${formatDateString(booking.tanggalMulai)} - '
-                      '${formatDateString(booking.tanggalSelesai)}',
+                      '${formatDateString(booking.tanggalSelesai)}'.tr,
                 ),
                 _BarisInfo(
-                  label: 'Metode',
-                  nilai: payment?.metodeLabel ?? 'Midtrans',
+                  label: 'Metode'.tr,
+                  nilai: payment?.metodeLabel ?? 'Midtrans'.tr,
                 ),
                 _BarisInfo(
-                  label: 'Biaya Admin',
+                  label: 'Biaya Admin'.tr,
                   nilai: formatRupiah(booking.adminFee),
                 ),
                 _BarisInfo(
-                  label: 'Total Bayar',
+                  label: 'Total Bayar'.tr,
                   nilai: formatRupiah(booking.totalHarga),
                 ),
               ],
@@ -960,11 +961,11 @@ class _SuksesPembayaran extends StatelessWidget {
               minimumSize: const Size.fromHeight(48),
             ),
             icon: const Icon(Icons.qr_code_2),
-            label: const Text('Lihat E-Pass'),
+            label: Text('Lihat E-Pass'.tr),
           ),
           const SizedBox(height: 10),
           PrimaryButton(
-            label: 'Selesai',
+            label: 'Selesai'.tr,
             height: 50,
             borderRadius: 14,
             onPressed: onSelesai,

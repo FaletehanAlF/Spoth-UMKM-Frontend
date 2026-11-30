@@ -281,7 +281,7 @@ class _DetailScrollView extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         _HeroPhoto(
-          key: const ValueKey('foto-utama-ponsel'),
+          key: ValueKey('foto-utama-ponsel'.tr),
           place: place,
           fotoIndex: fotoIndex,
           lebar: ruang,
@@ -445,7 +445,7 @@ class _HeroPhoto extends StatelessWidget {
                     borderRadius: BorderRadius.circular(9),
                   ),
                   child: Text(
-                    '${index + 1} / ${fotos.length}',
+                    '${index + 1} / ${fotos.length}'.tr,
                     style: const TextStyle(
                       fontSize: 11,
                       fontWeight: FontWeight.w600,
@@ -676,7 +676,7 @@ class _PhotoViewerState extends State<_PhotoViewer> {
                 bottom: 24,
                 child: Center(
                   child: Text(
-                    '${_index + 1} / ${widget.fotos.length}',
+                    '${_index + 1} / ${widget.fotos.length}'.tr,
                     style: const TextStyle(
                       fontSize: 13,
                       fontWeight: FontWeight.w600,
@@ -988,7 +988,7 @@ class _KeteranganUpdate extends StatelessWidget {
     }
 
     return Text(
-      'Terakhir diperbarui ${formatTanggal(updatedAt)}',
+      'Terakhir diperbarui ${formatTanggal(updatedAt)}'.tr,
       style: const TextStyle(fontSize: 11.5, color: AppColors.secondaryText),
     );
   }
@@ -1062,7 +1062,7 @@ class _TombolChatPemilik extends ConsumerWidget {
         ),
       ),
       icon: const Icon(Icons.chat_bubble_outline, size: 16),
-      label: const Text('Chat'),
+      label: Text('Chat'.tr),
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primaryDeep,
         side: const BorderSide(color: AppColors.primaryDeep),
@@ -1113,7 +1113,7 @@ class _BookedScheduleRow extends StatelessWidget {
           Expanded(
             child: Text(
               '${formatDateString(jadwal.tanggalMulai)} - '
-              '${formatDateString(jadwal.tanggalSelesai)}',
+              '${formatDateString(jadwal.tanggalSelesai)}'.tr,
               style: const TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,

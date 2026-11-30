@@ -1,3 +1,4 @@
+import '../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -129,21 +130,21 @@ class _AuthBrandPanel extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 26),
-              const Wrap(
+              Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: [
                   _BrandTag(
                     icon: Icons.storefront_outlined,
-                    label: 'Lapak usaha',
+                    label: 'Lapak usaha'.tr,
                   ),
                   _BrandTag(
                     icon: Icons.deck_outlined,
-                    label: 'Teras komersial',
+                    label: 'Teras komersial'.tr,
                   ),
                   _BrandTag(
                     icon: Icons.confirmation_number_outlined,
-                    label: 'Booth event',
+                    label: 'Booth event'.tr,
                   ),
                 ],
               ),
@@ -153,7 +154,7 @@ class _AuthBrandPanel extends StatelessWidget {
               ],
               const SizedBox(height: 36),
               Text(
-                '“Tumbuh bersama UMKM Indonesia”',
+                '“Tumbuh bersama UMKM Indonesia”'.tr,
                 style: TextStyle(
                   fontSize: 12,
                   fontStyle: FontStyle.italic,
@@ -239,12 +240,12 @@ class _AuthPlacePreview extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 12),
-          const Expanded(
+          Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Lapak Kuliner',
+                  'Lapak Kuliner'.tr,
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w700,
@@ -253,7 +254,7 @@ class _AuthPlacePreview extends StatelessWidget {
                 ),
                 SizedBox(height: 3),
                 Text(
-                  'Bandung - 2 menit dari pasar',
+                  'Bandung - 2 menit dari pasar'.tr,
                   style: TextStyle(
                     fontSize: 11.5,
                     color: AppColors.secondaryText,
@@ -261,7 +262,7 @@ class _AuthPlacePreview extends StatelessWidget {
                 ),
                 SizedBox(height: 8),
                 Text(
-                  'Rp200.000 / hari',
+                  'Rp200.000 / hari'.tr,
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w700,
@@ -561,7 +562,7 @@ class AuthPasswordToggle extends StatelessWidget {
         size: 22,
         color: AppColors.secondaryText,
       ),
-      tooltip: hidden ? 'Tampilkan password' : 'Sembunyikan password',
+      tooltip: hidden ? 'Tampilkan password'.tr : 'Sembunyikan password'.tr,
       onPressed: onPressed,
     );
   }

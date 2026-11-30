@@ -3,6 +3,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:intl/intl.dart';
 
 import '../core/localization/app_language.dart';
+import '../core/localization/app_strings.dart';
 
 /// Bahasa aktif aplikasi.
 ///
@@ -49,5 +50,7 @@ class LanguageNotifier extends Notifier<AppLanguage> {
 
     // Supaya nama bulan dan format tanggal ikut bahasa yang dipilih.
     Intl.defaultLocale = language.code == 'en' ? 'en_US' : 'id_ID';
+
+    aturBahasaTerjemahan(language.code);
   }
 }

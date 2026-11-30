@@ -1,3 +1,4 @@
+import '../core/localization/app_strings.dart';
 import 'package:flutter/material.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -58,9 +59,9 @@ class PlaceMapCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Lokasi',
+                  'Lokasi'.tr,
                   style: TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w700,
@@ -103,7 +104,7 @@ class PlaceMapCard extends StatelessWidget {
             child: OutlinedButton.icon(
               onPressed: () => _bukaGoogleMaps(context),
               icon: const Icon(Icons.open_in_new, size: 18),
-              label: const Text('Buka di Google Maps'),
+              label: Text('Buka di Google Maps'.tr),
               style: OutlinedButton.styleFrom(
                 padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
                 shape: RoundedRectangleBorder(
@@ -152,7 +153,7 @@ class PlaceMapCard extends StatelessWidget {
     if (!context.mounted) return;
 
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Tidak bisa membuka Google Maps.')),
+      SnackBar(content: Text('Tidak bisa membuka Google Maps.'.tr)),
     );
   }
 }
