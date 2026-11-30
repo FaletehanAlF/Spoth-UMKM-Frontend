@@ -141,7 +141,7 @@ void main() {
     expect(find.byType(BackButton), findsOneWidget);
   });
 
-  testWidgets('tombol kirim abu saat kosong dan oranye saat ada teks', (
+  testWidgets('tombol kirim background orange ikon putih, kosong tidak bisa kirim', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -156,16 +156,28 @@ void main() {
       ),
     );
 
+    BoxDecoration dekorasiKirim() {
+      final container = tester.widget<Container>(
+        find.ancestor(
+          of: find.byIcon(Icons.arrow_upward),
+          matching: find.byType(Container),
+        ).first,
+      );
+      return container.decoration! as BoxDecoration;
+    }
+
     expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
-    expect(tombolKirim().color, Colors.grey);
+    expect(tombolKirim().color, AppColors.white);
     expect(tombolKirim().onPressed, isNull);
+    expect(dekorasiKirim().color, AppColors.primaryOrange.withValues(alpha: 0.45));
 
     await tester.enterText(find.byType(TextField), 'Halo Budi');
     await tester.pump();
 
     expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
-    expect(tombolKirim().color, AppColors.primaryDeep);
+    expect(tombolKirim().color, AppColors.white);
     expect(tombolKirim().onPressed, isNotNull);
+    expect(dekorasiKirim().color, AppColors.primaryOrange);
   });
 
   testWidgets('Enter mengirim pesan', (tester) async {

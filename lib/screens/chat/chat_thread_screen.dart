@@ -103,14 +103,39 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
       inputFillColor: AppColors.surfaceMuted,
       hintColor: AppColors.secondaryText,
       textColor: AppColors.darkText,
-      sendIcon: const Icon(Icons.arrow_upward, size: 24),
-      sendIconColor: AppColors.primaryDeep,
-      emptyFieldSendIconColor: Colors.grey,
+      sendIcon: _kirimIcon(),
+      sendIconColor: AppColors.white,
+      emptyFieldSendIconColor: AppColors.white,
       sendButtonVisibilityMode: SendButtonVisibilityMode.disabled,
       inputBorder: const OutlineInputBorder(
         borderSide: BorderSide(color: AppColors.softBorder),
         borderRadius: BorderRadius.all(Radius.circular(20)),
       ),
+    );
+  }
+
+  Widget _kirimIcon() {
+    return ValueListenableBuilder<TextEditingValue>(
+      valueListenable: _composerController,
+      builder: (context, value, child) {
+        final canSend = value.text.trim().isNotEmpty;
+
+        return Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: canSend
+                ? AppColors.primaryOrange
+                : AppColors.primaryOrange.withValues(alpha: 0.45),
+            shape: BoxShape.circle,
+          ),
+          child: const Icon(
+            Icons.arrow_upward,
+            size: 20,
+            color: AppColors.white,
+          ),
+        );
+      },
     );
   }
 
@@ -448,6 +473,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
 
     try {
       await _bersihkanPesan(token);
+      await _tandaiDibaca();
 
       if (!mounted) return;
       widget.onCleared?.call();
