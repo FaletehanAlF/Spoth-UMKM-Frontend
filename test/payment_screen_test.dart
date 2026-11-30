@@ -12,6 +12,7 @@ import 'package:spoth_umkm/providers/auth_provider.dart';
 import 'package:spoth_umkm/providers/booking_provider.dart';
 import 'package:spoth_umkm/providers/riwayat_provider.dart';
 import 'package:spoth_umkm/screens/booking/payment_screen.dart';
+import 'package:spoth_umkm/widgets/success_check_animation.dart';
 
 class _Auth extends AuthNotifier {
   @override
@@ -29,7 +30,9 @@ class _Auth extends AuthNotifier {
 }
 
 class _Booking extends BookingService {
-  _Booking() : super(ApiService());
+  _Booking(this.status) : super(ApiService());
+
+  final String status;
 
   @override
   Future<BookingModel> getBooking({
@@ -46,7 +49,7 @@ class _Booking extends BookingService {
       hargaSatuan: 500000,
       totalHarga: 502000,
       adminFee: 2000,
-      status: 'MENUNGGU_PEMBAYARAN',
+      status: status,
       namaTempat: 'Warung Makan Rasa Nusantara',
     );
   }
@@ -84,6 +87,7 @@ Future<void> tampilkanPembayaran(
   WidgetTester tester, {
   required double lebar,
   required String statusPembayaran,
+  String statusBooking = 'MENUNGGU_PEMBAYARAN',
 }) async {
   tester.view.physicalSize = Size(lebar, 900);
   tester.view.devicePixelRatio = 1;
@@ -94,7 +98,7 @@ Future<void> tampilkanPembayaran(
     ProviderScope(
       overrides: [
         authNotifierProvider.overrideWith(_Auth.new),
-        bookingServiceProvider.overrideWithValue(_Booking()),
+        bookingServiceProvider.overrideWithValue(_Booking(statusBooking)),
         paymentServiceProvider.overrideWithValue(_Payment(statusPembayaran)),
         bookingsProvider.overrideWith(_Bookings.new),
         riwayatBadgeProvider.overrideWith(_Riwayat.new),
@@ -142,5 +146,20 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.text('Bayar dengan Midtrans'), findsOneWidget);
+  });
+
+  testWidgets('pembayaran lunas menampilkan ceklis sukses hijau', (
+    tester,
+  ) async {
+    await tampilkanPembayaran(
+      tester,
+      lebar: 375,
+      statusPembayaran: 'BERHASIL',
+      statusBooking: 'LUNAS',
+    );
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Pembayaran Berhasil'), findsOneWidget);
+    expect(find.byType(SuccessCheckAnimation), findsOneWidget);
   });
 }

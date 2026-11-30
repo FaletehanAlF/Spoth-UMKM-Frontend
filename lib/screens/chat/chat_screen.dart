@@ -11,6 +11,7 @@ import '../../core/utils/format.dart';
 import '../../models/chat_message.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/chat_badge_provider.dart';
+import '../../providers/nav_provider.dart';
 import '../../providers/notification_realtime_provider.dart';
 import '../../widgets/chat_avatar.dart';
 import '../../widgets/empty_state.dart';
@@ -38,6 +39,12 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     _load();
     _socket = ref.read(notificationSocketServiceProvider);
     _socket?.addChatMessageListener(_onChatMessage);
+
+    // ChatScreen tetap hidup di IndexedStack. Saat user kembali ke tab Chat
+    // (mis. setelah kirim pesan dari detail tempat), muat ulang percakapan.
+    ref.listenManual<MainTab>(mainNavIndexProvider, (previous, next) {
+      if (next == MainTab.chat) _load();
+    });
   }
 
   @override

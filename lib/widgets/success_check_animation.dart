@@ -28,7 +28,7 @@ class SuccessCheckAnimation extends StatelessWidget {
             return Icon(
               Icons.check_circle,
               size: size,
-              color: AppColors.primaryOrange,
+              color: AppColors.success,
             );
           },
         ),
