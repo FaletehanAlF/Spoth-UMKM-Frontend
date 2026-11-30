@@ -279,6 +279,9 @@ class AppStrings {
   // ---------------------------------------------------------------------------
 
   String get chatTitle => 'Chat';
+  String get chatBookingRequired => isEnglish
+      ? 'Chat is available after you create a booking.'
+      : 'Chat tersedia setelah kamu membuat pesanan.';
   String get chatLoadFailed => isEnglish ? 'Failed to load chat' : 'Gagal memuat chat';
   String get chatCheckConnection => isEnglish
       ? 'Check your connection and try again.'

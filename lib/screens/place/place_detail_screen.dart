@@ -1003,7 +1003,10 @@ class _BarisPemilik extends StatelessWidget {
   Widget build(BuildContext context) {
     final fotoHost = place.fotoHost?.trim() ?? '';
 
-    return Row(
+    return Wrap(
+      spacing: AppSpacing.sm,
+      runSpacing: AppSpacing.sm,
+      crossAxisAlignment: WrapCrossAlignment.center,
       children: [
         ClipOval(
           child: SizedBox(
@@ -1018,12 +1021,10 @@ class _BarisPemilik extends StatelessWidget {
                 : const _FotoPemilikKosong(),
           ),
         ),
-        const SizedBox(width: 10),
         Text(
           AppStrings.of(context).placeOwner,
           style: const TextStyle(fontSize: 12.5, color: AppColors.secondaryText),
         ),
-        const Spacer(),
         _TombolChatPemilik(place: place),
       ],
     );
@@ -1044,25 +1045,33 @@ class _TombolChatPemilik extends ConsumerWidget {
 
     final bookings = ref.watch(bookingsProvider).value ?? const <BookingModel>[];
     final booking = _bookingUntukChat(bookings, place.id);
-    if (booking == null) {
-      return const SizedBox.shrink();
-    }
-
     final namaHost = place.namaHost?.trim() ?? '';
+    final t = AppStrings.of(context);
 
     return OutlinedButton.icon(
       key: const ValueKey('tombol-chat-pemilik'),
-      onPressed: () => Navigator.of(context).push<void>(
-        MaterialPageRoute<void>(
-          builder: (_) => ChatThreadScreen(
-            bookingId: booking.id,
-            title: namaHost.isNotEmpty ? namaHost : AppStrings.of(context).placeOwner,
-            avatarUrl: place.fotoHost,
+      onPressed: () {
+        // Chat memakai booking sebagai percakapan. Kalau belum ada booking,
+        // tampilkan pesan jelas, jangan sembunyikan tombolnya.
+        if (booking == null) {
+          ScaffoldMessenger.of(context)
+            ..hideCurrentSnackBar()
+            ..showSnackBar(SnackBar(content: Text(t.chatBookingRequired)));
+          return;
+        }
+
+        Navigator.of(context).push<void>(
+          MaterialPageRoute<void>(
+            builder: (_) => ChatThreadScreen(
+              bookingId: booking.id,
+              title: namaHost.isNotEmpty ? namaHost : t.placeOwner,
+              avatarUrl: place.fotoHost,
+            ),
           ),
-        ),
-      ),
+        );
+      },
       icon: const Icon(Icons.chat_bubble_outline, size: 16),
-      label: Text('Chat'.tr),
+      label: Text(t.navChat),
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primaryDeep,
         side: const BorderSide(color: AppColors.primaryDeep),

@@ -386,12 +386,17 @@ void main() {
     expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
   });
 
-  testWidgets('penyewa tanpa pesanan tidak melihat tombol chat', (
+  testWidgets('penyewa tanpa pesanan tetap melihat tombol chat dengan pesan jelas', (
     tester,
   ) async {
     await tampilkanDetail(tester, lebar: 375, tinggi: 1000);
 
-    expect(find.byKey(const ValueKey('tombol-chat-pemilik')), findsNothing);
+    expect(find.byKey(const ValueKey('tombol-chat-pemilik')), findsOneWidget);
+
+    await tester.tap(find.byKey(const ValueKey('tombol-chat-pemilik')));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Chat tersedia setelah kamu membuat pesanan.'), findsOneWidget);
   });
 
   testWidgets('foto bisa digeser dengan jari ke foto berikutnya', (
