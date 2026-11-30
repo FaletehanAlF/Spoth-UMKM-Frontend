@@ -56,19 +56,17 @@ class _Chat extends ChatService {
 
   @override
   Future<List<ChatConversation>> conversations({required String token}) async {
-    if (cleared) return const [];
+    final conversation = ChatConversation(
+      bookingId: '42',
+      kodeBooking: 'SP-42',
+      namaTempat: 'Ruang A',
+      namaLain: 'Budi Santoso',
+      lastMessage: cleared ? null : 'Balasan baru',
+      lastMessageAt: cleared ? null : DateTime(2026, 11, 28, 9, 0),
+      unreadCount: cleared ? 0 : 2,
+    );
 
-    return [
-      ChatConversation(
-        bookingId: '42',
-        kodeBooking: 'SP-42',
-        namaTempat: 'Ruang A',
-        namaLain: 'Budi Santoso',
-        lastMessage: 'Balasan baru',
-        lastMessageAt: DateTime(2026, 11, 28, 9, 0),
-        unreadCount: 2,
-      ),
-    ];
+    return [conversation];
   }
 
   @override
@@ -190,7 +188,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('web bersihkan chat menghapus kartu percakapan', (tester) async {
+  testWidgets('web bersihkan chat mempertahankan kontak tanpa pesan', (tester) async {
     await tampilkanChat(tester, lebar: 1440, tinggi: 900);
 
     await tester.tap(find.text('Balasan baru'));
@@ -203,8 +201,9 @@ void main() {
     await tester.tap(find.text('Iya, bersihkan'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Budi Santoso'), findsNothing);
-    expect(find.text('Belum ada chat'), findsOneWidget);
+    expect(find.text('Budi Santoso'), findsWidgets);
+    expect(find.text('Mulai percakapan'), findsOneWidget);
+    expect(find.text('Belum ada chat'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

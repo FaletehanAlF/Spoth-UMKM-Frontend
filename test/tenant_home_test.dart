@@ -169,7 +169,14 @@ void main() {
     await tampilkanBeranda(
       tester,
       lebar: 1440,
-      places: [tempatContoh('1'), tempatContoh('2'), tempatContoh('3')],
+      places: [
+        tempatContoh('1'),
+        tempatContoh('2'),
+        tempatContoh('3'),
+        tempatContoh('4'),
+        tempatContoh('5'),
+        tempatContoh('6'),
+      ],
     );
 
     expect(tester.takeException(), isNull);
@@ -187,7 +194,7 @@ void main() {
     expect(find.byIcon(Icons.apps), findsNothing);
   });
 
-  testWidgets('Lihat semua berada di sebelah kanan kartu terbaru', (
+  testWidgets('Lihat semua sejajar dengan judul Tempat untukmu', (
     tester,
   ) async {
     await tampilkanBeranda(
@@ -197,10 +204,10 @@ void main() {
     );
 
     expect(tester.takeException(), isNull);
-    final kartu = tester.getRect(find.byKey(const ValueKey('tempat-terbaru')));
+    final judul = tester.getRect(find.text('Tempat untukmu'));
     final tautan = tester.getRect(find.text('Lihat semua'));
-    expect(tautan.right, greaterThan(kartu.center.dx));
-    expect(kartu.bottom, lessThan(tautan.top));
+    expect(tautan.left, greaterThan(judul.right));
+    expect(tautan.top, lessThan(judul.bottom + 44));
   });
 
   testWidgets('beranda penyewa tanpa overflow di web lebar', (tester) async {

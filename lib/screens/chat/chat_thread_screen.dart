@@ -440,6 +440,9 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
 
     if (!mounted || confirmed != true) return;
 
+    // Bersihkan layar langsung, jangan tunggu server menjawab.
+    await _controller.setMessages(const []);
+
     final token = ref.read(authNotifierProvider.select((s) => s.token));
     if (token == null) return;
 
@@ -447,7 +450,6 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
       await _bersihkanPesan(token);
 
       if (!mounted) return;
-      await _controller.setMessages(const []);
       widget.onCleared?.call();
 
       if (!widget.embedded && mounted) {

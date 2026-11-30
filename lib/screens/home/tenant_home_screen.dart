@@ -146,11 +146,15 @@ class _DaftarTempat extends StatelessWidget {
               SpothSectionHeader(title: AppStrings.of(context).homeLatestPlaces),
               const SizedBox(height: 12),
               _TempatTerbaru(place: terbaru),
-              const SizedBox(height: 10),
-              _AksiTerbaru(onLihatSemua: onLihatSemua),
               if (lainnya.isNotEmpty) ...[
                 const SizedBox(height: 28),
-                SpothSectionHeader(title: AppStrings.of(context).homePlacesForYou),
+                SpothSectionHeader(
+                  title: AppStrings.of(context).homePlacesForYou,
+                  action: _TautanAksi(
+                    label: AppStrings.of(context).homeSeeAll,
+                    onTap: onLihatSemua,
+                  ),
+                ),
                 const SizedBox(height: 12),
                 PlaceGrid(places: lainnya),
               ],
@@ -164,11 +168,15 @@ class _DaftarTempat extends StatelessWidget {
             SpothSectionHeader(title: AppStrings.of(context).homeLatestPlaces),
             const SizedBox(height: 12),
             _Sorotan(terbaru: terbaru, sorotan: sorotan),
-            const SizedBox(height: 10),
-            _AksiTerbaru(onLihatSemua: onLihatSemua),
             if (sisa.isNotEmpty) ...[
               const SizedBox(height: 28),
-              SpothSectionHeader(title: AppStrings.of(context).homePlacesForYou),
+              SpothSectionHeader(
+                title: AppStrings.of(context).homePlacesForYou,
+                action: _TautanAksi(
+                  label: AppStrings.of(context).homeSeeAll,
+                  onTap: onLihatSemua,
+                ),
+              ),
               const SizedBox(height: 12),
               PlaceGrid(places: sisa),
             ],
@@ -415,20 +423,6 @@ class _HargaDiAtasFoto extends StatelessWidget {
             ),
           ),
       ],
-    );
-  }
-}
-
-class _AksiTerbaru extends StatelessWidget {
-  const _AksiTerbaru({required this.onLihatSemua});
-
-  final VoidCallback onLihatSemua;
-
-  @override
-  Widget build(BuildContext context) {
-    return Align(
-      alignment: Alignment.centerRight,
-      child: _TautanAksi(label: AppStrings.of(context).homeSeeAll, onTap: onLihatSemua),
     );
   }
 }
