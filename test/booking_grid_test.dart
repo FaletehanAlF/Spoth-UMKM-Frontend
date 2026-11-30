@@ -64,6 +64,7 @@ List<BookingModel> empatBooking() => [
       totalHarga: 500000,
       status: 'LUNAS',
       namaTempat: 'Tempat $i',
+      namaTenant: 'Andi Wijaya',
     ),
 ];
 
@@ -102,6 +103,15 @@ void main() {
 
     expect((pertama - kedua).abs(), lessThan(2));
     expect(ketiga, greaterThan(pertama + 20));
+  });
+
+  testWidgets('booking judul nama tempat dan nama penyewa', (tester) async {
+    await tampilkanBooking(tester, 390);
+
+    expect(tester.takeException(), isNull);
+    expect(find.text('Tempat 1'), findsOneWidget);
+    expect(find.text('Penyewa: Andi Wijaya'), findsAtLeastNWidgets(1));
+    expect(find.text('Andi Wijaya'), findsNothing);
   });
 
   testWidgets('booking ponsel tetap satu kartu per baris', (tester) async {

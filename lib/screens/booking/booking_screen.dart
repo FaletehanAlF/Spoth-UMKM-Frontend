@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_layout.dart';
 import '../../core/utils/format.dart';
 import '../../models/booking_model.dart';
 import '../../models/user_model.dart';
@@ -160,32 +161,43 @@ class _BookingCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pihakLain = isHost
-        ? (booking.namaTenant ?? 'Penyewa'.tr)
-        : (booking.namaTempat ?? 'Tempat'.tr);
+    // Judul selalu nama tempat. Nama penyewa tampil sebagai info tambahan.
+    final namaTempat = (booking.namaTempat ?? '').trim().isNotEmpty
+        ? booking.namaTempat!.trim()
+        : 'Tempat'.tr;
+    final namaPenyewa = (booking.namaTenant ?? '').trim().isNotEmpty
+        ? booking.namaTenant!.trim()
+        : 'Penyewa'.tr;
     final belumBayar = !isHost && booking.status == 'MENUNGGU_PEMBAYARAN';
 
     return InkWell(
       onTap: () => belumBayar
           ? context.push('/payment?id=${booking.id}')
           : context.push('/place-detail?id=${booking.placeId}'),
-      borderRadius: BorderRadius.circular(18),
+      borderRadius: BorderRadius.circular(AppRadius.xl),
       child: Container(
-        padding: const EdgeInsets.all(14),
+        padding: const EdgeInsets.all(AppSpacing.xl),
         decoration: BoxDecoration(
           color: AppColors.white,
-          borderRadius: BorderRadius.circular(18),
+          borderRadius: BorderRadius.circular(AppRadius.xl),
           border: Border.all(color: AppColors.softBorder),
+          boxShadow: const [
+            BoxShadow(
+              color: Color(0x0A000000),
+              blurRadius: 12,
+              offset: Offset(0, 4),
+            ),
+          ],
         ),
         child: Column(
           children: [
             Row(
               children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(AppRadius.md),
                   child: SizedBox(
-                    width: 56,
-                    height: 56,
+                    width: 60,
+                    height: 60,
                     child: booking.firstFoto != null
                         ? Image.network(
                             booking.firstFoto!,
@@ -202,16 +214,18 @@ class _BookingCard extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        pihakLain,
+                        namaTempat,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: -0.15,
+                          fontSize: 16,
+                          fontWeight: FontWeight.w800,
+                          letterSpacing: -0.2,
                           color: AppColors.charcoal,
                         ),
                       ),
+                      const SizedBox(height: 4),
+                      _PenyewaBaris(namaPenyewa: namaPenyewa),
                       const SizedBox(height: 4),
                       _TanggalBaris(
                         ikon: Icons.calendar_today_rounded,
@@ -245,6 +259,30 @@ class _BookingCard extends ConsumerWidget {
   }
 }
 
+class _PenyewaBaris extends StatelessWidget {
+  const _PenyewaBaris({required this.namaPenyewa});
+
+  final String namaPenyewa;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Icon(Icons.person_outline, size: 12, color: AppColors.secondaryText),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            '${'Penyewa'.tr}: $namaPenyewa',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12, color: AppColors.secondaryText),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
 class _TanggalBaris extends StatelessWidget {
   const _TanggalBaris({required this.ikon, required this.teks});
 
@@ -257,9 +295,13 @@ class _TanggalBaris extends StatelessWidget {
       children: [
         Icon(ikon, size: 12, color: AppColors.secondaryText),
         const SizedBox(width: 6),
-        Text(
-          teks,
-          style: const TextStyle(fontSize: 12, color: AppColors.secondaryText),
+        Flexible(
+          child: Text(
+            teks,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(fontSize: 12, color: AppColors.secondaryText),
+          ),
         ),
       ],
     );
