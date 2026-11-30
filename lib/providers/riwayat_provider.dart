@@ -88,11 +88,8 @@ class RiwayatBadgeNotifier extends AsyncNotifier<int> {
     final key = _keyFor(user);
     final seen = await store.read(key);
 
-    if (seen.isEmpty && lunas.isNotEmpty) {
-      await store.write(key, lunas.map((b) => b.id).toSet());
-      return 0;
-    }
-
+    // Hitung semua pesanan LUNAS yang belum dilihat user.
+    // Jangan otomatis tandai sudah dilihat saat data LUNAS pertama kali muncul.
     return lunas.where((b) => !seen.contains(b.id)).length;
   }
 

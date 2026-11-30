@@ -28,8 +28,9 @@ class ChatMessageModel {
       senderId: json['sender_id']?.toString() ?? '',
       body: json['body']?.toString() ?? '',
       createdAt:
-          DateTime.tryParse(json['created_at']?.toString() ?? '') ??
-          DateTime.now(),
+          (DateTime.tryParse(json['created_at']?.toString() ?? '') ??
+                  DateTime.now())
+              .toLocal(),
     );
   }
 }
@@ -93,7 +94,7 @@ class ChatConversation {
       lastMessage: json['last_message']?.toString(),
       lastMessageAt: DateTime.tryParse(
         json['last_message_at']?.toString() ?? '',
-      ),
+      )?.toLocal(),
       unreadCount: json['unread_count'] is num
           ? (json['unread_count'] as num).toInt()
           : int.tryParse(json['unread_count']?.toString() ?? '') ?? 0,

@@ -18,6 +18,7 @@ import '../../models/user_model.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/booking_provider.dart';
 import '../../providers/nav_provider.dart';
+import '../../providers/riwayat_provider.dart';
 import '../../widgets/app_button.dart';
 import '../../widgets/empty_state.dart';
 import '../../widgets/shimmer_loading.dart';
@@ -515,6 +516,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
           );
 
       await ref.read(bookingsProvider.notifier).refresh();
+      await ref.read(riwayatBadgeProvider.notifier).refresh();
 
       if (!mounted) return;
 
@@ -523,6 +525,7 @@ class _BookingFormScreenState extends ConsumerState<BookingFormScreen> {
       if (!mounted) return;
 
       await ref.read(bookingsProvider.notifier).refresh();
+      await ref.read(riwayatBadgeProvider.notifier).refresh();
 
       if (!mounted) return;
       ref.read(mainNavIndexProvider.notifier).setTab(MainTab.booking);
