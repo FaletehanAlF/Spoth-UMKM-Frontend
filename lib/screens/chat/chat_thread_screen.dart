@@ -25,15 +25,27 @@ import '../../widgets/shimmer_loading.dart';
 class ChatThreadScreen extends ConsumerStatefulWidget {
   const ChatThreadScreen({
     super.key,
-    required this.bookingId,
+    this.bookingId,
+    this.placeId,
+    this.tenantId,
     required this.title,
     this.subtitle,
     this.avatarUrl,
     this.embedded = false,
     this.onCleared,
-  });
+  }) : assert(
+         bookingId != null || placeId != null,
+         'ChatThreadScreen butuh bookingId atau placeId',
+       );
 
-  final String bookingId;
+  /// Percakapan lama yang terikat pada pesanan.
+  final String? bookingId;
+
+  /// Percakapan dari detail tempat, tanpa harus punya pesanan.
+  final String? placeId;
+
+  /// Diisi pemilik tempat saat membalas penyewa tertentu.
+  final String? tenantId;
   final String title;
 
   /// Kept for compatibility; place name is intentionally not shown in chat.
@@ -130,15 +142,154 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     );
   }
 
+  bool get _chatTempat => (widget.placeId ?? '').isNotEmpty;
+
+  ChatService get _service => ref.read(chatServiceProvider);
+
+  bool _pesanMilikChat(ChatMessageModel message) {
+    if (_chatTempat) {
+      if (message.placeId != widget.placeId) return false;
+      final tenantId = widget.tenantId;
+      if (tenantId != null && tenantId.isNotEmpty && message.tenantId != tenantId) {
+        return false;
+      }
+      return true;
+    }
+
+    return message.bookingId == widget.bookingId;
+  }
+
+  Future<List<ChatMessageModel>> _ambilPesan(String token) {
+    if (_chatTempat) {
+      return _service.placeMessages(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+      );
+    }
+
+    return _service.messages(token: token, bookingId: widget.bookingId!);
+  }
+
+  Future<int> _tandaiBacaServer(String token) {
+    if (_chatTempat) {
+      return _service.placeMarkRead(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+      );
+    }
+
+    return _service.markRead(token: token, bookingId: widget.bookingId!);
+  }
+
+  Future<ChatBlockStatus> _ambilStatusBlokir(String token) {
+    if (_chatTempat) {
+      return _service.placeBlockStatus(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+      );
+    }
+
+    return _service.blockStatus(token: token, bookingId: widget.bookingId!);
+  }
+
+  Future<void> _blokirKontak(String token) {
+    if (_chatTempat) {
+      return _service.placeBlockContact(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+      );
+    }
+
+    return _service.blockContact(token: token, bookingId: widget.bookingId!);
+  }
+
+  Future<void> _bukaBlokirKontak(String token) {
+    if (_chatTempat) {
+      return _service.placeUnblockContact(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+      );
+    }
+
+    return _service.unblockContact(token: token, bookingId: widget.bookingId!);
+  }
+
+  Future<void> _bersihkanPesan(String token) {
+    if (_chatTempat) {
+      return _service.placeClearMessages(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+      );
+    }
+
+    return _service.clearMessages(token: token, bookingId: widget.bookingId!);
+  }
+
+  Future<ChatMessageModel> _kirimPesan(String token, String body) {
+    if (_chatTempat) {
+      return _service.placeSend(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+        body: body,
+      );
+    }
+
+    return _service.send(token: token, bookingId: widget.bookingId!, body: body);
+  }
+
+  Future<ChatMessageModel> _ubahPesan(
+    String token,
+    String messageId,
+    String body,
+  ) {
+    if (_chatTempat) {
+      return _service.placeEditMessage(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+        messageId: messageId,
+        body: body,
+      );
+    }
+
+    return _service.editMessage(
+      token: token,
+      bookingId: widget.bookingId!,
+      messageId: messageId,
+      body: body,
+    );
+  }
+
+  Future<void> _hapusPesan(String token, String messageId) {
+    if (_chatTempat) {
+      return _service.placeDeleteMessage(
+        token: token,
+        placeId: widget.placeId!,
+        tenantId: widget.tenantId,
+        messageId: messageId,
+      );
+    }
+
+    return _service.deleteMessage(
+      token: token,
+      bookingId: widget.bookingId!,
+      messageId: messageId,
+    );
+  }
+
   Future<void> _tandaiDibaca() async {
     final token = ref.read(authNotifierProvider.select((s) => s.token));
     if (token == null) return;
 
     try {
-      final total = await ref.read(chatServiceProvider).markRead(
-        token: token,
-        bookingId: widget.bookingId,
-      );
+      final total = await _tandaiBacaServer(token);
       if (!mounted) return;
       ref.read(chatBadgeProvider.notifier).setTotal(total);
     } catch (_) {
@@ -159,16 +310,12 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     }
 
     try {
-      final messages = await ref
-          .read(chatServiceProvider)
-          .messages(token: token, bookingId: widget.bookingId);
+      final messages = await _ambilPesan(token);
 
       if (!mounted) return;
       await _controller.setMessages(messages.map(_toTextMessage).toList());
 
-      final blockStatus = await ref
-          .read(chatServiceProvider)
-          .blockStatus(token: token, bookingId: widget.bookingId);
+      final blockStatus = await _ambilStatusBlokir(token);
       if (mounted) setState(() => _blocked = blockStatus.blocked);
     } catch (_) {
     } finally {
@@ -181,7 +328,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
 
     try {
       final message = ChatMessageModel.fromJson(data);
-      if (message.bookingId != widget.bookingId) return;
+      if (!_pesanMilikChat(message)) return;
       if (message.senderId == _currentUserId) return;
       await _addMessage(message);
       unawaited(_tandaiDibaca());
@@ -193,7 +340,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     if (!mounted) return;
     try {
       final message = ChatMessageModel.fromJson(data);
-      if (message.bookingId != widget.bookingId) return;
+      if (!_pesanMilikChat(message)) return;
       final oldMessage = _findMessage(message.id);
       if (oldMessage != null) {
         await _controller.updateMessage(oldMessage, _toTextMessage(message));
@@ -203,9 +350,20 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
 
   Future<void> _onChatMessageDeleted(Map<String, dynamic> data) async {
     if (!mounted) return;
-    final bookingId = data['booking_id']?.toString();
     final messageId = data['id']?.toString();
-    if (bookingId != widget.bookingId || messageId == null) return;
+    if (messageId == null) return;
+
+    if (_chatTempat) {
+      if (data['place_id']?.toString() != widget.placeId) return;
+      final tenantId = widget.tenantId;
+      if (tenantId != null &&
+          tenantId.isNotEmpty &&
+          data['tenant_id']?.toString() != tenantId) {
+        return;
+      }
+    } else if (data['booking_id']?.toString() != widget.bookingId) {
+      return;
+    }
 
     final oldMessage = _findMessage(messageId);
     if (oldMessage != null) {
@@ -246,9 +404,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
 
     _sending = true;
     try {
-      final message = await ref
-          .read(chatServiceProvider)
-          .send(token: token, bookingId: widget.bookingId, body: body);
+      final message = await _kirimPesan(token, body);
 
       if (!mounted) return;
       await _addMessage(message);
@@ -288,9 +444,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     if (token == null) return;
 
     try {
-      await ref
-          .read(chatServiceProvider)
-          .clearMessages(token: token, bookingId: widget.bookingId);
+      await _bersihkanPesan(token);
 
       if (!mounted) return;
       await _controller.setMessages(const []);
@@ -335,12 +489,11 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     final token = ref.read(authNotifierProvider.select((s) => s.token));
     if (token == null) return;
 
-    final service = ref.read(chatServiceProvider);
     try {
       if (_blocked) {
-        await service.unblockContact(token: token, bookingId: widget.bookingId);
+        await _bukaBlokirKontak(token);
       } else {
-        await service.blockContact(token: token, bookingId: widget.bookingId);
+        await _blokirKontak(token);
       }
 
       if (!mounted) return;
@@ -425,14 +578,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     if (token == null) return;
 
     try {
-      final updated = await ref
-          .read(chatServiceProvider)
-          .editMessage(
-            token: token,
-            bookingId: widget.bookingId,
-            messageId: message.id,
-            body: newText,
-          );
+      final updated = await _ubahPesan(token, message.id, newText);
 
       if (!mounted) return;
       final oldMessage = _findMessage(message.id);
@@ -473,13 +619,7 @@ class _ChatThreadScreenState extends ConsumerState<ChatThreadScreen> {
     if (token == null) return;
 
     try {
-      await ref
-          .read(chatServiceProvider)
-          .deleteMessage(
-            token: token,
-            bookingId: widget.bookingId,
-            messageId: message.id,
-          );
+      await _hapusPesan(token, message.id);
 
       if (!mounted) return;
       final oldMessage = _findMessage(message.id);

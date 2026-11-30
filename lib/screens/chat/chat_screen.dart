@@ -46,6 +46,18 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     super.dispose();
   }
 
+  bool _pesanMilikPercakapan(
+    ChatConversation conversation,
+    ChatMessageModel message,
+  ) {
+    if (conversation.isPlaceChat) {
+      return message.placeId == conversation.placeId &&
+          message.tenantId == conversation.tenantId;
+    }
+
+    return message.bookingId == conversation.bookingId;
+  }
+
   void _onChatMessage(Map<String, dynamic> data) {
     if (!mounted) return;
 
@@ -53,13 +65,15 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final message = ChatMessageModel.fromJson(data);
       final userId = ref.read(authNotifierProvider).user?.id;
       if (message.senderId == userId) return;
-      if (_terpilih?.bookingId == message.bookingId) return;
+      if (_terpilih != null && _pesanMilikPercakapan(_terpilih!, message)) {
+        return;
+      }
 
       final diperbarui = <ChatConversation>[];
       var ditemukan = false;
 
       for (final item in _items) {
-        if (item.bookingId == message.bookingId) {
+        if (_pesanMilikPercakapan(item, message)) {
           ditemukan = true;
           diperbarui.add(item.copyWith(unreadCount: item.unreadCount + 1));
         } else {
@@ -98,11 +112,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       final total = items.fold<int>(0, (jumlah, item) => jumlah + item.unreadCount);
       ref.read(chatBadgeProvider.notifier).setTotal(total);
 
-      final selectedBookingId = _terpilih?.bookingId;
+      final selectedKey = _terpilih?.threadKey;
       ChatConversation? selected;
-      if (selectedBookingId != null) {
+      if (selectedKey != null) {
         for (final item in items) {
-          if (item.bookingId == selectedBookingId) {
+          if (item.threadKey == selectedKey) {
             selected = item;
             break;
           }
@@ -129,7 +143,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
       _terpilih = conversation;
       _items = [
         for (final item in _items)
-          if (item.bookingId == conversation.bookingId)
+          if (item.threadKey == conversation.threadKey)
             item.copyWith(unreadCount: 0)
           else
             item,
@@ -141,7 +155,9 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     await Navigator.of(context).push<void>(
       MaterialPageRoute<void>(
         builder: (_) => ChatThreadScreen(
-          bookingId: conversation.bookingId,
+          bookingId: conversation.isPlaceChat ? null : conversation.bookingId,
+          placeId: conversation.isPlaceChat ? conversation.placeId : null,
+          tenantId: conversation.isPlaceChat ? conversation.tenantId : null,
           title: conversation.namaLain,
           avatarUrl: conversation.foto,
         ),
@@ -247,7 +263,8 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
               final conversation = _items[index];
               return _ConversationCard(
                 conversation: conversation,
-                selected: duaPanel && _terpilih?.bookingId == conversation.bookingId,
+                selected:
+                    duaPanel && _terpilih?.threadKey == conversation.threadKey,
                 onTap: () => _buka(conversation, duaPanel),
               );
             },
@@ -264,9 +281,11 @@ class _ChatScreenState extends ConsumerState<ChatScreen> {
     }
 
     return ChatThreadScreen(
-      key: ValueKey(conversation.bookingId),
+      key: ValueKey(conversation.threadKey),
       embedded: duaPanel,
-      bookingId: conversation.bookingId,
+      bookingId: conversation.isPlaceChat ? null : conversation.bookingId,
+      placeId: conversation.isPlaceChat ? conversation.placeId : null,
+      tenantId: conversation.isPlaceChat ? conversation.tenantId : null,
       title: conversation.namaLain,
       avatarUrl: conversation.foto,
       onCleared: () {

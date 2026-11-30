@@ -76,7 +76,32 @@ class FakeChat extends ChatService {
   }) async => const [];
 
   @override
+  Future<List<ChatMessageModel>> placeMessages({
+    required String token,
+    required String placeId,
+    String? tenantId,
+  }) async => const [];
+
+  @override
   Future<int> markRead({required String token, required String bookingId}) async => 0;
+
+  @override
+  Future<int> placeMarkRead({
+    required String token,
+    required String placeId,
+    String? tenantId,
+  }) async => 0;
+
+  @override
+  Future<ChatBlockStatus> placeBlockStatus({
+    required String token,
+    required String placeId,
+    String? tenantId,
+  }) async => const ChatBlockStatus(
+    blocked: false,
+    blockedByMe: false,
+    blockedByOther: false,
+  );
 
   @override
   Future<ChatMessageModel> send({
@@ -86,6 +111,21 @@ class FakeChat extends ChatService {
   }) async => ChatMessageModel(
     id: '1',
     bookingId: bookingId,
+    senderId: '3',
+    body: body,
+    createdAt: DateTime(2026, 11, 28),
+  );
+
+  @override
+  Future<ChatMessageModel> placeSend({
+    required String token,
+    required String placeId,
+    required String body,
+    String? tenantId,
+  }) async => ChatMessageModel(
+    id: '1',
+    placeId: placeId,
+    tenantId: tenantId ?? '',
     senderId: '3',
     body: body,
     createdAt: DateTime(2026, 11, 28),
@@ -386,7 +426,7 @@ void main() {
     expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
   });
 
-  testWidgets('penyewa tanpa pesanan tetap melihat tombol chat dengan pesan jelas', (
+  testWidgets('penyewa tanpa pesanan bisa membuka chat dari detail tempat', (
     tester,
   ) async {
     await tampilkanDetail(tester, lebar: 375, tinggi: 1000);
@@ -396,7 +436,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('tombol-chat-pemilik')));
     await tester.pumpAndSettle();
 
-    expect(find.text('Chat tersedia setelah kamu membuat pesanan.'), findsOneWidget);
+    expect(find.text('Budi Santoso'), findsWidgets);
+    expect(find.byIcon(Icons.arrow_upward), findsOneWidget);
   });
 
   testWidgets('foto bisa digeser dengan jari ke foto berikutnya', (

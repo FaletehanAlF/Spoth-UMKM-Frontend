@@ -1003,10 +1003,7 @@ class _BarisPemilik extends StatelessWidget {
   Widget build(BuildContext context) {
     final fotoHost = place.fotoHost?.trim() ?? '';
 
-    return Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      crossAxisAlignment: WrapCrossAlignment.center,
+    return Row(
       children: [
         ClipOval(
           child: SizedBox(
@@ -1021,11 +1018,21 @@ class _BarisPemilik extends StatelessWidget {
                 : const _FotoPemilikKosong(),
           ),
         ),
-        Text(
-          AppStrings.of(context).placeOwner,
-          style: const TextStyle(fontSize: 12.5, color: AppColors.secondaryText),
+        const SizedBox(width: 10),
+        Expanded(
+          child: Text(
+            AppStrings.of(context).placeOwner,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+              fontSize: 12.5,
+              color: AppColors.secondaryText,
+            ),
+          ),
         ),
+        const SizedBox(width: 12),
         _TombolChatPemilik(place: place),
+        const SizedBox(width: 4),
       ],
     );
   }
@@ -1039,7 +1046,7 @@ class _TombolChatPemilik extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final user = ref.watch(authNotifierProvider).user;
-    if (user?.role != UserModel.roleTenant) {
+    if (user == null || user.role != UserModel.roleTenant) {
       return const SizedBox.shrink();
     }
 
@@ -1051,19 +1058,14 @@ class _TombolChatPemilik extends ConsumerWidget {
     return OutlinedButton.icon(
       key: const ValueKey('tombol-chat-pemilik'),
       onPressed: () {
-        // Chat memakai booking sebagai percakapan. Kalau belum ada booking,
-        // tampilkan pesan jelas, jangan sembunyikan tombolnya.
-        if (booking == null) {
-          ScaffoldMessenger.of(context)
-            ..hideCurrentSnackBar()
-            ..showSnackBar(SnackBar(content: Text(t.chatBookingRequired)));
-          return;
-        }
-
+        // Kalau sudah ada pesanan, lanjutkan chat lama. Kalau belum, mulai
+        // percakapan baru dari tempat ini tanpa harus membuat pesanan.
         Navigator.of(context).push<void>(
           MaterialPageRoute<void>(
             builder: (_) => ChatThreadScreen(
-              bookingId: booking.id,
+              bookingId: booking?.id,
+              placeId: booking == null ? place.id : null,
+              tenantId: booking == null ? user.id : null,
               title: namaHost.isNotEmpty ? namaHost : t.placeOwner,
               avatarUrl: place.fotoHost,
             ),
@@ -1075,7 +1077,9 @@ class _TombolChatPemilik extends ConsumerWidget {
       style: OutlinedButton.styleFrom(
         foregroundColor: AppColors.primaryDeep,
         side: const BorderSide(color: AppColors.primaryDeep),
-        minimumSize: const Size(0, 44),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        minimumSize: const Size(0, 40),
+        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       ),
     );
