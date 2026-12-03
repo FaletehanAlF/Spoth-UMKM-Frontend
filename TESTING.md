@@ -22,5 +22,5 @@ flutter build web --release
 - [ ] Tombol Keluar berwarna merah #FF0000
 
 ## Catatan
-- `app_config.dart` sengaja disimpan lokal (tidak di-commit).
-- Satu test timing async (`Form penyewaan: pratinjau lama tidak menimpa pilihan terbaru`) bisa flaky di beberapa lingkungan, tetapi tidak memengaruhi fungsi aplikasi.
+- `lib/core/config/app_config.dart` ikut di-commit karena berisi alamat API bawaan yang dipakai bersama. Alamat khusus mesin diisi lewat `--dart-define=API_HOST` atau `--dart-define=API_URL`.
+- Seluruh 77 widget test pada 15 berkas lulus dengan `flutter test`. Rinciannya ada pada tabel pengujian di `README.md`.
