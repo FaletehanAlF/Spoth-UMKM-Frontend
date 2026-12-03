@@ -45,6 +45,9 @@ class SpothApp extends ConsumerWidget {
     final language = ref.watch(languageProvider);
 
     return MaterialApp.router(
+      // Kunci ikut bahasa: saat bahasa diganti, seluruh pohon widget dibangun
+      // ulang sehingga setiap teks (termasuk yang memakai `.tr`) ikut berubah.
+      key: ValueKey(language.code),
       title: AppConfig.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
