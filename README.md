@@ -105,6 +105,29 @@ flutter run --dart-define=API_HOST=192.168.1.10
 
 Tanpa `--dart-define`, aplikasi web memakai `http://localhost:3004/api` dan aplikasi Android memakai alamat LAN bawaan pada `lib/core/config/app_config.dart`.
 
+## Coba langsung di Android
+
+APK rilis bisa diunduh tanpa build sendiri:
+
+[Unduh SPOTH UMKM v1.0.0 (APK, ±64 MB)](https://github.com/FaletehanAlF/Spoth-UMKM-Frontend/releases/latest)
+
+Cara memasang:
+
+1. Unduh berkas `spoth-umkm-1.0.0.apk` di halaman rilis.
+2. Buka berkasnya dari aplikasi Files atau riwayat unduhan Chrome.
+3. Android menampilkan peringatan "dilarang memasang aplikasi dari sumber tidak dikenal". Pilih **Setelan**, lalu aktifkan izin **Sumber tidak dikenal** hanya untuk aplikasi yang dipakai membuka APK (Chrome atau Files). Izin ini bisa dimatikan lagi setelah pemasangan.
+4. Tekan **Pasang**, lalu buka aplikasinya.
+
+Yang perlu diketahui sebelum memasang:
+
+- Aplikasi langsung terhubung ke API produksi di Railway, jadi tidak perlu atur alamat server apa pun.
+- Versi Android minimum 7.0 (API 24).
+- APK ditandatangani dengan kunci debug, bukan kunci rilis Play Store. Konsekuensinya Android menolak pemasangan di atas versi lain yang bertanda tangan berbeda. Bila muncul galat "aplikasi tidak terpasang", hapus dulu versi lama lalu pasang ulang.
+- Pemasangan lewat APK tidak otomatis diperbarui. Perbarui dengan mengunduh APK baru dari halaman rilis.
+- Karena belum di Play Store, aplikasi tidak tersaring oleh pemeriksaan keamanan toko. Pasang hanya dari tautan resmi di repositori ini.
+
+Bagi yang ingin memasang dari kode sumber, lanjutkan ke bagian berikut.
+
 ## Build rilis
 
 APK Android:
