@@ -1,12 +1,18 @@
-# SPOTH UMKM
-
-Marketplace penyewaan lapak usaha untuk pelaku UMKM. Satu basis kode Flutter untuk Android dan web, terhubung ke satu REST API.
-
 <div align="center">
 
-### [Unduh APK Android v1.0.0](https://github.com/FaletehanAlF/Spoth-UMKM-Frontend/releases/latest)
+<img
+  width="180"
+  src="assets/icons/spoth-umkm-logo.png"
+  alt="Logo SPOTH UMKM"
+/>
 
-Cukup buka tautan di browser HP, unduh, lalu pasang. Tanpa Play Store, tanpa build sendiri.
+# SPOTH UMKM
+
+**Sewa lapak usaha harian, mingguan, atau bulanan. Tanpa kontrak panjang.**
+
+[Unduh APK Android v1.0.0](https://github.com/FaletehanAlF/Spoth-UMKM-Frontend/releases/latest) · [Lihat kode](https://github.com/FaletehanAlF/Spoth-UMKM-Frontend) · [API](https://github.com/FaletehanAlF/Spoth-UMKM-Backend)
+
+Cukup buka tautan unduh di browser HP, pasang, lalu langsung pakai. Tanpa Play Store, tanpa build sendiri.
 
 </div>
 
@@ -73,6 +79,36 @@ Setelah pembayaran berhasil, penyewa menerima E-Pass berisi kode booking dan QR 
 ## Tampilan responsif
 
 Aplikasi memakai satu kode untuk ponsel dan browser. Sidebar muncul mulai lebar 900 px. Isi halaman berubah menjadi dua kolom mulai 860 px. Di bawah ambang itu layout memakai satu kolom, dan navigasi berpindah ke bilah bawah. Tata letak diuji pada 375 px, 1024 px, 1440x900, dan 1920x1080.
+
+<img
+  width="180"
+  src="https://raw.githubusercontent.com/FaletehanAlF/Spoth-UMKM-Frontend/main/assets/icons/spoth-umkm-logo.png"
+  alt="Logo SPOTH UMKM"
+/>
+
+# SPOTH UMKM
+
+**Sewa lapak usaha harian, mingguan, atau bulanan. Tanpa kontrak panjang.**
+
+[Unduh APK Android v1.0.0](https://github.com/FaletehanAlF/Spoth-UMKM-Frontend/releases/latest) · [Lihat kode](https://github.com/FaletehanAlF/Spoth-UMKM-Frontend) · [API](https://github.com/FaletehanAlF/Spoth-UMKM-Backend)
+
+Cukup buka tautan unduh di browser HP, pasang, lalu langsung pakai. Tanpa Play Store, tanpa build sendiri.
+
+</div>
+
+## Kenapa SPOTH UMKM
+
+| Masalah penyewa lapak | Cara SPOTH UMKM menyelesaikannya |
+|---|---|
+| Ruko permanen mahal, kontraknya panjang | Sewa harian, mingguan, atau bulanan sesuai kebutuhan |
+| Harus tanya satu per satu soal harga dan ketersediaan | Semua harga, fasilitas, dan jadwal terpakai tampil di satu halaman |
+| Takut jadwal bentrok karena catatan manual | Sistem menolak pesanan yang tanggalnya beririsan sebelum bayar |
+| Bukti sewa hilang di riwayat chat | E-Pass berisi kode booking dan QR terbit otomatis setelah lunas |
+| Komunikasi berpindah antara telepon dan chat pribadi | Chat tersimpan di aplikasi, notifikasi realtime |
+
+## Screenshot & panduan singkat
+
+Bagian ini diisi tangkapan layar beranda, detail tempat, dan E-Pass dari aplikasi yang sudah berjalan.
 
 ## Teknologi
 
