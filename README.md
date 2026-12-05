@@ -2,6 +2,14 @@
 
 Marketplace penyewaan lapak usaha untuk pelaku UMKM. Satu basis kode Flutter untuk Android dan web, terhubung ke satu REST API.
 
+<div align="center">
+
+### [Unduh APK Android v1.0.0](https://github.com/FaletehanAlF/Spoth-UMKM-Frontend/releases/latest)
+
+Cukup buka tautan di browser HP, unduh, lalu pasang. Tanpa Play Store, tanpa build sendiri.
+
+</div>
+
 [![Flutter](https://img.shields.io/badge/Flutter-3.47-02569B?logo=flutter&logoColor=white)](https://flutter.dev)
 [![Platform](https://img.shields.io/badge/Platform-Android%20%2B%20Web-3DDC84)](https://flutter.dev)
 [![Tests](https://img.shields.io/badge/Widget%20test-77%20lulus-2EA043)](test)
